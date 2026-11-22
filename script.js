@@ -144,7 +144,21 @@ const navLinks = [...document.querySelectorAll(".nav a")];
   });
 });
 
-/* Tombol prev/next panel duel: lompat ke posisi panel */
+/* Posisi scroll untuk tiap kartu duel (panel intro tidak dihitung). */
+function duelCardStops(track) {
+  const maxScroll = Math.max(track.scrollWidth - window.innerWidth, 1);
+  const trackLeft = track.getBoundingClientRect().left;
+  return [...track.querySelectorAll(".panel.card")].map(card => {
+    const left = card.getBoundingClientRect().left - trackLeft;
+    return Math.min(maxScroll, Math.max(0, left - (window.innerWidth - card.offsetWidth) / 2));
+  });
+}
+function nearestDuelCard(stops, position) {
+  return stops.reduce((best, stop, i) =>
+    Math.abs(stop - position) < Math.abs(stops[best] - position) ? i : best, 0);
+}
+
+/* Tombol prev/next panel duel: lompat ke posisi kartu */
 function duelStep(dir) {
   const track = document.querySelector(".duel-track");
   const dotsCount = document.querySelectorAll(".duel-dots li").length;
@@ -152,12 +166,11 @@ function duelStep(dir) {
   const hTween = gsap.getTweensOf(track).find(t => t.scrollTrigger);
   if (!hTween) return;
   const st = hTween.scrollTrigger;
-  const current = Math.round(st.progress * (dotsCount - 1));
-  const target = Math.min(dotsCount - 1, Math.max(0, current + dir));
-  window.scrollTo({
-    top: st.start + (st.end - st.start) * (target / (dotsCount - 1)),
-    behavior: "smooth"
-  });
+  const stops = duelCardStops(track);
+  if (!stops.length) return;
+  const current = nearestDuelCard(stops, st.scroll() - st.start);
+  const target = Math.min(stops.length - 1, Math.max(0, current + dir));
+  window.scrollTo({ top: st.start + stops[target], behavior: "smooth" });
 }
 document.getElementById("duelPrev")?.addEventListener("click", () => duelStep(-1));
 document.getElementById("duelNext")?.addEventListener("click", () => duelStep(1));
@@ -242,12 +255,15 @@ if (!reduce) {
   function marquee(sel, dir) {
     const row = document.querySelector(sel);
     if (row.hidden || !row.children.length) return;
-    row.innerHTML += row.innerHTML;
-    row.innerHTML += row.innerHTML;
+    const original = row.innerHTML;
+    /* Salin strip dalam jumlah genap: jarak antar foto tetap sama saat loop,
+       dan tiap foto cuma lewat sekali per putaran penuh. */
+    row.innerHTML = original + original;
+    while (row.scrollWidth < window.innerWidth * 2) row.innerHTML += original + original;
     const half = row.scrollWidth / 2;
     gsap.fromTo(row,
       { x: dir > 0 ? -half : 0 },
-      { x: dir > 0 ? 0 : -half, duration: 30, ease: "none", repeat: -1 });
+      { x: dir > 0 ? 0 : -half, duration: half / 30, ease: "none", repeat: -1 });
   }
   window.addEventListener("load", () => {
     marquee(".runing-up", 1);
@@ -299,12 +315,15 @@ if (!reduce) {
         start: "top top", end: () => "+=" + scrollDist(),
         invalidateOnRefresh: true,
         onUpdate: self => {
-          const current = Math.round(self.progress * (dots.length - 1));
+          const stops = duelCardStops(track);
+          const total = stops.length || 1;
+          const current = nearestDuelCard(stops, self.progress * scrollDist());
           fill.style.transform = `translateY(-50%) scaleX(${self.progress})`;
+          indicator.setAttribute("aria-valuemax", total - 1);
           indicator.setAttribute("aria-valuenow", current);
-          indicator.setAttribute("aria-valuetext", `Panel ${current + 1} dari ${dots.length}`);
+          indicator.setAttribute("aria-valuetext", `Kartu ${current + 1} dari ${total}`);
           dots.forEach((dot, index) => dot.classList.toggle("is-current", index === current));
-          if (countTxt) countTxt.textContent = `${current + 1} / ${dots.length}`;
+          if (countTxt) countTxt.textContent = `${current + 1} / ${total}`;
         }
       }
     });

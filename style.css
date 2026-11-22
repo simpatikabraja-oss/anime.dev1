@@ -2605,7 +2605,7 @@ button:focus-visible {
   }
 }
 
-/* Kontrol panel duel: prev/next + indikator "1 / 5" (desktop saja) */
+/* Kontrol panel duel: prev/next + indikator "1 / 4" (desktop saja) */
 .duel-btn {
   position: absolute;
   bottom: calc(28 * var(--u) - 15px);
