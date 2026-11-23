@@ -1,0 +1,10 @@
+Diffuse=HeatmapGradient
+Normal=T_e_cmn_1pixel_Normal001
+Other[0]=T_e_cmn_Explosion001_P
+Other[1]=Good64x64TilingNoiseHighFreq
+Other[2]=Black
+Other[3]=WhiteSquareTexture
+Other[4]=T_e_Cmn_Falloff002
+Other[5]=T_e_cmn_Falloff005
+Other[6]=T_e_cmn_Grd_Radial002
+Other[7]=T_e_cmn_Smoke005

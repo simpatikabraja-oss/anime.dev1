@@ -1,0 +1,112 @@
+{
+  "asset" : {
+    "generator" : "UE Viewer (umodel) build 1576 based",
+    "version" : "2.0"
+  },
+  "scene" : 0,
+  "scenes" : [
+    {
+      "nodes" : [ 0 ]
+    }
+  ],
+  "nodes" : [
+    {
+      "name" : "SM_d_e_P0010_V00_C10_SplSpa_FireRing_01",
+      "mesh" : 0
+    }
+  ],
+  "materials" : [
+    {
+      "name" : "M_e_cmn_Sampling001",
+      "pbrMetallicRoughness" : {
+        "baseColorFactor" : [ 0.3, 0.3, 0.3, 1.0 ],
+        "metallicFactor" : 0.1,
+        "roughnessFactor" : 0.5
+      }
+    }
+  ],
+  "meshes" : [
+    {
+      "primitives" : [
+        {
+          "attributes" : {
+            "POSITION" : 1,
+            "NORMAL" : 2,
+            "TANGENT" : 3,
+            "TEXCOORD_0" : 4
+          },
+          "indices" : 0,
+          "material" : 0
+        }
+      ],
+      "name" : "SM_d_e_P0010_V00_C10_SplSpa_FireRing_01"
+    }
+  ],
+  "buffers" : [
+    {
+      "uri" : "SM_d_e_P0010_V00_C10_SplSpa_FireRing_01.bin",
+      "byteLength" : 32688
+    }
+  ],
+  "bufferViews" : [
+    {
+      "buffer" : 0,
+      "byteOffset" : 0,
+      "byteLength" : 6048
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 6048,
+      "byteLength" : 6660
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 12708,
+      "byteLength" : 6660
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 19368,
+      "byteLength" : 8880
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 28248,
+      "byteLength" : 4440
+    }
+  ],
+  "accessors" : [
+    {
+      "bufferView" : 0,
+      "componentType" : 5123,
+      "count" : 3024,
+      "type" : "SCALAR"
+    },
+    {
+      "bufferView" : 1,
+      "min" : [ -0.749942, -0.918791, -0.922222 ],
+      "max" : [ 0.102719, 0.885421, 0.928139 ],
+      "componentType" : 5126,
+      "count" : 555,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 2,
+      "componentType" : 5126,
+      "count" : 555,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 3,
+      "componentType" : 5126,
+      "count" : 555,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 4,
+      "componentType" : 5126,
+      "count" : 555,
+      "type" : "VEC2"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "asset" : {
+    "generator" : "UE Viewer (umodel) build 1576 based",
+    "version" : "2.0"
+  },
+  "scene" : 0,
+  "scenes" : [
+    {
+      "nodes" : [ 0 ]
+    }
+  ],
+  "nodes" : [
+    {
+      "name" : "SK_d_e_P0010_V00_C00_SplNgi_Water_BigWave_01",
+      "mesh" : 0,
+      "skin" : 0,
+      "children" : [ 1 ]
+    },
+    {
+      "name" : "splineIkPoly_root_gp",
+      "children" : [ 2, 13 ],
+      "translation" : [ 0, 0, 0 ],
+      "rotation" : [ 0.707107, -0, -0, 0.707107 ]
+    },
+    {
+      "name" : "skin_jt_gp",
+      "children" : [ 3 ],
+      "translation" : [ 0, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_01",
+      "children" : [ 4 ],
+      "translation" : [ 0, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_02",
+      "children" : [ 5 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_03",
+      "children" : [ 6 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_04",
+      "children" : [ 7 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_05",
+      "children" : [ 8 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_06",
+      "children" : [ 9 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_07",
+      "children" : [ 10 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_08",
+      "children" : [ 11 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_09",
+      "children" : [ 12 ],
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "skin_jt_10",
+      "translation" : [ 0.111111, 0, -0 ],
+      "rotation" : [ -0, -0, 0, -1 ]
+    },
+    {
+      "name" : "pCylinder1",
+      "translation" : [ 0.467623, 0, -0 ],
+      "rotation" : [ -0.5, 0.5, 0.5, -0.5 ]
+    }
+  ],
+  "skins" : [
+    {
+      "inverseBindMatrices" : 0,
+      "skeleton" : 1,
+      "joints" : [
+        1,2,3,4,5,6,7,8,9,10,11,12,13
+      ]
+    }
+  ],
+  "materials" : [
+    {
+      "name" : "dummy_material_0",
+      "pbrMetallicRoughness" : {
+        "baseColorFactor" : [ 0.3, 0.3, 0.3, 1.0 ],
+        "metallicFactor" : 0.1,
+        "roughnessFactor" : 0.5
+      }
+    }
+  ],
+  "meshes" : [
+    {
+      "primitives" : [
+        {
+          "attributes" : {
+            "POSITION" : 2,
+            "NORMAL" : 3,
+            "TANGENT" : 4,
+            "JOINTS_0" : 5,
+            "WEIGHTS_0" : 6,
+            "TEXCOORD_0" : 7
+          },
+          "indices" : 1,
+          "material" : 0
+        }
+      ],
+      "name" : "SK_d_e_P0010_V00_C00_SplNgi_Water_BigWave_01"
+    }
+  ],
+  "buffers" : [
+    {
+      "uri" : "SK_d_e_P0010_V00_C00_SplNgi_Water_BigWave_01.bin",
+      "byteLength" : 190852
+    }
+  ],
+  "bufferViews" : [
+    {
+      "buffer" : 0,
+      "byteOffset" : 0,
+      "byteLength" : 832
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 832,
+      "byteLength" : 28320
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 29152,
+      "byteLength" : 32340
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 61492,
+      "byteLength" : 32340
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 93832,
+      "byteLength" : 43120
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 136952,
+      "byteLength" : 21560
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 158512,
+      "byteLength" : 10780
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 169292,
+      "byteLength" : 21560
+    }
+  ],
+  "accessors" : [
+    {
+      "bufferView" : 0,
+      "componentType" : 5126,
+      "count" : 13,
+      "type" : "MAT4"
+    },
+    {
+      "bufferView" : 1,
+      "componentType" : 5123,
+      "count" : 14160,
+      "type" : "SCALAR"
+    },
+    {
+      "bufferView" : 2,
+      "min" : [ 0.000541932, -0.138649, -0.348066 ],
+      "max" : [ 1.01789, 0.138649, 0.348065 ],
+      "componentType" : 5126,
+      "count" : 2695,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 3,
+      "componentType" : 5126,
+      "count" : 2695,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 4,
+      "componentType" : 5126,
+      "count" : 2695,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 5,
+      "componentType" : 5123,
+      "count" : 2695,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 6,
+      "normalized" : true,
+      "componentType" : 5121,
+      "count" : 2695,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 7,
+      "componentType" : 5126,
+      "count" : 2695,
+      "type" : "VEC2"
+    }
+  ]
+}

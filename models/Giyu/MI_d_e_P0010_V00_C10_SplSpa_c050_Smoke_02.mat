@@ -1,0 +1,16 @@
+Diffuse=DefaultDiffuse
+Normal=T_e_cmn_DashSmoke001_L_N
+Other[0]=T_e_cmn_DashSmoke001_L_V
+Other[1]=T_e_cmn_1pixel_Alpha001
+Other[2]=Good64x64TilingNoiseHighFreq
+Other[3]=DebugNumberStrip
+Other[4]=Gradient
+Other[5]=Greyscale
+Other[6]=DebugNumberPeriod
+Other[7]=T_e_Cmn_Falloff001
+Other[8]=T_e_cmn_Falloff005
+Other[9]=T_e_cmn_Grd_Radial002
+Other[10]=T_e_cmn_Smoke001
+Other[11]=T_e_cmn_Smoke001_N
+Other[12]=T_e_cmn_Smoke001_V
+Other[13]=T_e_cmn_Smoke005

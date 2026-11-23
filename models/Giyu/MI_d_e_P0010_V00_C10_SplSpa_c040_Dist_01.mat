@@ -1,0 +1,7 @@
+Diffuse=DefaultDiffuse
+Normal=T_e_cmn_FireDist001N
+Other[0]=T_d_e_cmn_Line_12_A
+Other[1]=DebugNumberStrip
+Other[2]=DebugNumberPeriod
+Other[3]=T_e_cmn_1pixel_Alpha001
+Other[4]=T_e_cmn_WaveNormal001

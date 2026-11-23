@@ -1,0 +1,124 @@
+{
+  "asset" : {
+    "generator" : "UE Viewer (umodel) build 1576 based",
+    "version" : "2.0"
+  },
+  "scene" : 0,
+  "scenes" : [
+    {
+      "nodes" : [ 0 ]
+    }
+  ],
+  "nodes" : [
+    {
+      "name" : "SM_d_e_P0010_V00_C10_SplSpa_Cylinder_01",
+      "mesh" : 0
+    }
+  ],
+  "materials" : [
+    {
+      "name" : "M_d_e_cmn_Sampling_00",
+      "pbrMetallicRoughness" : {
+        "baseColorFactor" : [ 0.3, 0.3, 0.3, 1.0 ],
+        "metallicFactor" : 0.1,
+        "roughnessFactor" : 0.5
+      }
+    }
+  ],
+  "meshes" : [
+    {
+      "primitives" : [
+        {
+          "attributes" : {
+            "POSITION" : 1,
+            "NORMAL" : 2,
+            "TANGENT" : 3,
+            "TEXCOORD_0" : 4,
+            "TEXCOORD_1" : 5
+          },
+          "indices" : 0,
+          "material" : 0
+        }
+      ],
+      "name" : "SM_d_e_P0010_V00_C10_SplSpa_Cylinder_01"
+    }
+  ],
+  "buffers" : [
+    {
+      "uri" : "SM_d_e_P0010_V00_C10_SplSpa_Cylinder_01.bin",
+      "byteLength" : 18280
+    }
+  ],
+  "bufferViews" : [
+    {
+      "buffer" : 0,
+      "byteOffset" : 0,
+      "byteLength" : 2880
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 2880,
+      "byteLength" : 3300
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 6180,
+      "byteLength" : 3300
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 9480,
+      "byteLength" : 4400
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 13880,
+      "byteLength" : 2200
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 16080,
+      "byteLength" : 2200
+    }
+  ],
+  "accessors" : [
+    {
+      "bufferView" : 0,
+      "componentType" : 5123,
+      "count" : 1440,
+      "type" : "SCALAR"
+    },
+    {
+      "bufferView" : 1,
+      "min" : [ -0.5, -7.03997e-16, -0.5 ],
+      "max" : [ 0.5, 1.41856, 0.5 ],
+      "componentType" : 5126,
+      "count" : 275,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 2,
+      "componentType" : 5126,
+      "count" : 275,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 3,
+      "componentType" : 5126,
+      "count" : 275,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 4,
+      "componentType" : 5126,
+      "count" : 275,
+      "type" : "VEC2"
+    },
+    {
+      "bufferView" : 5,
+      "componentType" : 5126,
+      "count" : 275,
+      "type" : "VEC2"
+    }
+  ]
+}

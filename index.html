@@ -24,6 +24,8 @@
 
 <a class="skip-link" href="#akaza">Langsung ke konten</a>
 <div class="cursor-glow" aria-hidden="true"></div>
+<div class="cursor-trail" aria-hidden="true"></div>
+<div class="cursor-halo" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true">
   <span class="cursor-ring"></span>
   <svg class="cursor-pointer" viewBox="0 0 40 40" focusable="false">
@@ -46,6 +48,7 @@
   <a href="#duel">Duel</a>
   <a href="#shinobu">Shinobu</a>
   <a href="#giyu">Giyu</a>
+  <a href="#dossier">Dossier</a>
   <a href="#end">Akhir</a>
 </nav>
 
@@ -229,8 +232,8 @@
       <figcaption>Gerak secepat kilat</figcaption>
     </figure>
     <figure class="shinobu-shot shinobu-shot-bottom">
-      <img src="img/shinobu5.webp" alt="Shinobu dengan pedang Nichirin" width="736" height="1103" loading="lazy">
-      <figcaption>Racun wisteria</figcaption>
+      <img src="img/shinobu8.webp" alt="Shinobu bersama Giyu" width="735" height="427" loading="lazy">
+      <figcaption>Momen tenang</figcaption>
     </figure>
   </div>
 </section>
@@ -261,6 +264,38 @@
   </div>
 </section>
 
+<!-- CHARACTER DOSSIER -->
+<section class="dossier" id="dossier" aria-labelledby="dossierTitle">
+  <div class="dossier-bg" data-bg-layer aria-hidden="true"></div>
+  <div class="dossier-bg" data-bg-layer aria-hidden="true"></div>
+  <div class="dossier-particles" aria-hidden="true" data-dossier-particles></div>
+
+  <div class="dossier-shell">
+    <header class="dossier-head">
+      <div class="dossier-kicker">
+        <span>Character Dossier</span>
+        <strong id="dossierTitle">Braja <em>Archive</em></strong>
+      </div>
+      <div class="dossier-tabs-wrap">
+        <div class="dossier-tabs" role="tablist" aria-label="Pilih karakter" data-dossier-tabs></div>
+        <span class="dossier-keyhint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> ganti</span>
+      </div>
+    </header>
+
+    <div class="dossier-panels" data-dossier-panels></div>
+
+    <footer class="dossier-foot">
+      <p class="dossier-foot-note">Statistik, ability index, dan penilaian adalah estimasi fan-made — bukan data resmi.</p>
+      <div class="dossier-switcher">
+        <button class="dossier-switch-btn" type="button" data-dossier-prev><span aria-hidden="true">←</span> Sebelumnya</button>
+        <span class="dossier-switch-count" data-dossier-count>01 / 04</span>
+        <button class="dossier-switch-btn" type="button" data-dossier-next>Berikutnya <span aria-hidden="true">→</span></button>
+      </div>
+    </footer>
+    <p class="dossier-sr-only" data-dossier-status aria-live="polite"></p>
+  </div>
+</section>
+
 <!-- AKHIR -->
 <section class="end" id="end">
   <div class="end-scenes" aria-hidden="true">
@@ -286,7 +321,7 @@
     <a class="btn cta-fire" href="#tanjiro">Pilih Api</a>
   </div>
   <p class="end-by">Braja Design</p>
-  <button class="btn" id="btnTop">Kembali ke atas</button>
+  <button class="btn" id="btnTop" type="button">Kembali ke atas</button>
 </section>
 
 </main>
@@ -304,6 +339,7 @@
       <a href="#duel">Duel</a>
       <a href="#shinobu">Shinobu</a>
       <a href="#giyu">Giyu</a>
+      <a href="#dossier">Dossier</a>
       <a href="#end">Akhir</a>
     </nav>
   </div>
@@ -315,6 +351,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,137 @@
+{
+  "asset" : {
+    "generator" : "UE Viewer (umodel) build 1576 based",
+    "version" : "2.0"
+  },
+  "scene" : 0,
+  "scenes" : [
+    {
+      "nodes" : [ 0 ]
+    }
+  ],
+  "nodes" : [
+    {
+      "name" : "SM_d_e_P0010_V00_C00_SplNgi_Water_Wave_01",
+      "mesh" : 0
+    }
+  ],
+  "materials" : [
+    {
+      "name" : "dummy_material_0",
+      "pbrMetallicRoughness" : {
+        "baseColorFactor" : [ 0.3, 0.3, 0.3, 1.0 ],
+        "metallicFactor" : 0.1,
+        "roughnessFactor" : 0.5
+      }
+    }
+  ],
+  "meshes" : [
+    {
+      "primitives" : [
+        {
+          "attributes" : {
+            "POSITION" : 1,
+            "NORMAL" : 2,
+            "TANGENT" : 3,
+            "COLOR_0" : 4,
+            "TEXCOORD_0" : 5,
+            "TEXCOORD_1" : 6
+          },
+          "indices" : 0,
+          "material" : 0
+        }
+      ],
+      "name" : "SM_d_e_P0010_V00_C00_SplNgi_Water_Wave_01"
+    }
+  ],
+  "buffers" : [
+    {
+      "uri" : "SM_d_e_P0010_V00_C00_SplNgi_Water_Wave_01.bin",
+      "byteLength" : 1399260
+    }
+  ],
+  "bufferViews" : [
+    {
+      "buffer" : 0,
+      "byteOffset" : 0,
+      "byteLength" : 230400
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 230400,
+      "byteLength" : 233772
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 464172,
+      "byteLength" : 233772
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 697944,
+      "byteLength" : 311696
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 1009640,
+      "byteLength" : 77924
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 1087564,
+      "byteLength" : 155848
+    },
+    {
+      "buffer" : 0,
+      "byteOffset" : 1243412,
+      "byteLength" : 155848
+    }
+  ],
+  "accessors" : [
+    {
+      "bufferView" : 0,
+      "componentType" : 5123,
+      "count" : 115200,
+      "type" : "SCALAR"
+    },
+    {
+      "bufferView" : 1,
+      "min" : [ -3.02685, -0.765778, -6.04909 ],
+      "max" : [ 2.98213, 0.615991, 5.97981 ],
+      "componentType" : 5126,
+      "count" : 19481,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 2,
+      "componentType" : 5126,
+      "count" : 19481,
+      "type" : "VEC3"
+    },
+    {
+      "bufferView" : 3,
+      "componentType" : 5126,
+      "count" : 19481,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 4,
+      "normalized" : true,
+      "componentType" : 5121,
+      "count" : 19481,
+      "type" : "VEC4"
+    },
+    {
+      "bufferView" : 5,
+      "componentType" : 5126,
+      "count" : 19481,
+      "type" : "VEC2"
+    },
+    {
+      "bufferView" : 6,
+      "componentType" : 5126,
+      "count" : 19481,
+      "type" : "VEC2"
+    }
+  ]
+}

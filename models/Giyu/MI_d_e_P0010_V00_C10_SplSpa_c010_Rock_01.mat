@@ -1,0 +1,6 @@
+Diffuse=T_d_e_cmn_Falloff_10
+Normal=T_d_e_cmn_Noise_23_N
+Other[0]=T_d_e_P0010_V00_C10_SplSpa_c060_Rock_01
+Other[1]=T_d_e_cmn_Noise_23_A
+Other[2]=LinearGlayScale
+Other[3]=LinearGray

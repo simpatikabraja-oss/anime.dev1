@@ -1,0 +1,14 @@
+Diffuse=RedBeads_Tex
+Normal=T_Base_Linear_Normal
+Other[0]=Good64x64TilingNoiseHighFreq
+Other[1]=DefaultTexture
+Other[2]=T_d_e_d050_c090_s030_cin_010_Cmn_Noise_01_A
+Other[3]=FalloffBase
+Other[4]=LinearGlayScale
+Other[5]=LinearGray
+Other[6]=T_Base_Linear_Gray
+Other[7]=T_Base_Linear_White
+Other[8]=T_Base_Mask_White
+Other[9]=T_Base_sRGB_Black
+Other[10]=T_Base_sRGB_Gray
+Other[11]=White
