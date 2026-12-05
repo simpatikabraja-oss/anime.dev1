@@ -681,7 +681,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
         caption: "Upper Moon Three"
       },
       artwork3d: {
-        src: "img/akaza-3d.webp",
+        src: "img/akaza6.webp",
         model: "models/akaza.glb",
         alt: "Render 3D Akaza",
         caption: "3D View — Akaza"
@@ -973,7 +973,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
         caption: "Insect Hashira"
       },
       artwork3d: {
-        src: "img/shinobu-3d.webp",
+        src: "img/shinobu1.webp",
         model: "models/shinobu__demonslayer.glb",
         alt: "Render 3D Shinobu",
         caption: "3D View — Shinobu"
@@ -1117,7 +1117,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
         caption: "Water Hashira"
       },
       artwork3d: {
-        src: "img/giyu-3d.webp",
+        src: "img/giyu.webp",
         model: "models/Giyu/SK_P0010_V00_C00.gltf",
         alt: "Render 3D Giyu",
         caption: "3D View — Giyu"
@@ -1799,7 +1799,26 @@ document.getElementById("btnTop").addEventListener("click", () => {
 
   /* ---------- 3D view ---------- */
   let view3dLastFocus = null;
-  function open3D(character) {
+  let modelViewerPromise = null;
+  function ensureModelViewer() {
+    if (window.customElements && window.customElements.get("model-viewer")) {
+      return Promise.resolve();
+    }
+    if (!modelViewerPromise) {
+      modelViewerPromise = import("https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js")
+        .catch(function (error) {
+          modelViewerPromise = null;
+          throw error;
+        })
+        .then(function () {
+          if (window.customElements && window.customElements.whenDefined) {
+            return window.customElements.whenDefined("model-viewer");
+          }
+        });
+    }
+    return modelViewerPromise;
+  }
+  async function open3D(character) {
     const data = character.artwork3d;
     if (!data) return;
     view3dLastFocus = document.activeElement;
@@ -1820,8 +1839,39 @@ document.getElementById("btnTop").addEventListener("click", () => {
     img.onload = null;
     model.removeAttribute("src");
 
+    view3d.classList.add("is-open");
+    view3d.setAttribute("aria-hidden", "false");
+    document.body.classList.add("dossier-overlay-open");
+    focusSoon(view3d.querySelector("[data-3d-close]"));
+
     if (data.model) {
+      model.setAttribute("alt", data.alt || ("Model 3D " + character.name));
+      model.setAttribute("camera-controls", "");
+      model.setAttribute("auto-rotate", "");
+      pathEl.textContent = data.model;
+      note.textContent = "Memuat model 3D...";
+
+      if (data.src) {
+        img.hidden = false;
+        img.alt = data.alt || ("Render 3D " + character.name);
+        img.src = data.src;
+        img.onerror = function () { img.hidden = true; };
+        img.onload = function () { img.hidden = false; };
+      }
+
+      try {
+        await ensureModelViewer();
+      } catch (error) {
+        console.error("Gagal memuat library model-viewer:", error);
+        model.hidden = true;
+        if (!data.src) fallback.hidden = false;
+        note.textContent = "Model 3D tidak dapat dimuat.";
+        return;
+      }
+
+      if (!view3d.classList.contains("is-open")) return;
       model.hidden = false;
+      if (img.complete && img.naturalWidth > 0) img.hidden = true;
       model.setAttribute("src", data.model);
       model.setAttribute("alt", data.alt || ("Model 3D " + character.name));
       model.setAttribute("camera-controls", "");
@@ -1846,10 +1896,6 @@ document.getElementById("btnTop").addEventListener("click", () => {
       pathEl.textContent = "img/" + character.id + "-3d.glb";
     }
 
-    view3d.classList.add("is-open");
-    view3d.setAttribute("aria-hidden", "false");
-    document.body.classList.add("dossier-overlay-open");
-    focusSoon(view3d.querySelector("[data-3d-close]"));
   }
 
   function close3D() {

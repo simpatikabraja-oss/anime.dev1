@@ -1,0 +1,76 @@
+topic: "Tren Desain Website Karakter Anime 2026"
+generated_at: "2026-11-23"
+time_range: "tanpa batas"
+sources_note: "Step 2 web-search supplement gagal (model/subagent unavailable, websearch HTTP 402). Item/field tambahan di bawah adalah supplement berbasis pengetahuan model dan perlu verifikasi saat deep research."
+
+items:
+  - id: hoyoverse-character-pages
+    name: "HoYoverse Character Pages (Genshin Impact / Honkai: Star Rail / ZZZ)"
+    type: "official-game-ip-character-hub"
+    reason: "Benchmark visual high-fidelity, animasi, storytelling karakter."
+    source: "step1"
+
+  - id: hololive-talent-pages
+    name: "Hololive Production / VTuber Talent Pages"
+    type: "vtuber-agency-character-profile"
+    reason: "Persona-first design, integrasi live/social, fandom engagement."
+    source: "step1"
+
+  - id: project-sekai-character-sites
+    name: "Project SEKAI / Colorful Stage Character Sites"
+    type: "rhythm-game-anime-ip-site"
+    reason: "Estetika warna kuat, UI game-like, koleksi karakter."
+    source: "step1"
+
+  - id: anime-campaign-microsites
+    name: "Anime Film/TV Official Campaign Microsites (JP)"
+    type: "promotional-microsite"
+    reason: "Scroll storytelling, campaign motion, launch experience."
+    source: "step1"
+
+  - id: crunchyroll-character-discovery
+    name: "Crunchyroll / Platform Character Discovery Pages"
+    type: "streaming-catalog-ux"
+    reason: "Discovery karakter, metadata, UX lintas perangkat."
+    source: "step1"
+
+  - id: virtual-ai-companion-landing-pages
+    name: "Virtual Character / AI Companion Landing Pages"
+    type: "ai-virtual-persona-product"
+    reason: "Tren 2026: persona interaktif, chat/identitas web-native."
+    source: "step1"
+
+  - id: indie-webgl-character-showcase
+    name: "Indie WebGL/Three.js Character Showcase Sites"
+    type: "creator-experimental-portfolio"
+    reason: "Tren teknis: 3D real-time, immersive interaction."
+    source: "step1"
+
+  - id: nijisanji-talent-pages
+    name: "Nijisanji / Anycolor Talent Profile Pages"
+    type: "vtuber-agency-character-profile"
+    reason: "Pembanding VTuber agency lain; variasi layout profil, discovery, dan branding karakter."
+    source: "step2-model-supplement"
+
+  - id: cygames-uma-musume-character-portals
+    name: "Cygames / Uma Musume Character Portals"
+    type: "game-ip-character-portal"
+    reason: "Contoh kuat IP karakter Jepang dengan multimedia, event, dan presentasi persona."
+    source: "step2-model-supplement"
+
+  - id: sanrio-character-brand-sites
+    name: "Sanrio / Character Brand Ecosystem Sites"
+    type: "character-brand-ecosystem"
+    reason: "Perspektif brand karakter lintas produk; merchandising, personality, dan konsistensi IP."
+    source: "step2-model-supplement"
+
+  - id: gacha-character-reveal-microsites
+    name: "Gacha/Live-Service Character Reveal Microsites"
+    type: "event-reveal-microsite"
+    reason: "Pola reveal karakter baru yang sering memimpin tren motion, teaser, dan konversi."
+    source: "step2-model-supplement"
+
+execution:
+  batch_size: 3
+  items_per_agent: 2
+  output_dir: "./results"
