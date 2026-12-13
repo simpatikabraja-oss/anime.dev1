@@ -57,7 +57,9 @@ cd anime.dev1
 
 ### 3. Jalankan Website
 
-Buka file `index.html` menggunakan browser.
+Buka `pilih.html` untuk memilih website Akaza atau Naruto. Website Akaza yang
+sudah ada tetap dapat dibuka langsung melalui `index.html`; kerangka proyek
+Naruto ada di `naruto/index.html`.
 
 Untuk pengalaman pengembangan yang lebih konsisten, gunakan ekstensi **Live Server** di Visual Studio Code.
 
@@ -68,6 +70,7 @@ npx serve .
 ```
 
 Kemudian buka alamat lokal yang ditampilkan di terminal.
+Untuk membuka halaman pilihan, tambahkan `/pilih.html` pada alamat tersebut.
 
 > 💡 **Catatan:** Koneksi internet diperlukan untuk memuat GSAP dari CDN dan Google Fonts jika digunakan oleh website.
 >
@@ -77,11 +80,18 @@ Kemudian buka alamat lokal yang ditampilkan di terminal.
 
 ```text
 AkazaWebsiteV2/
-├── index.html       # Struktur dan konten halaman
-├── style.css        # Tampilan visual dan layout responsif
-├── script.js        # Animasi dan interaksi website
-├── img/             # Gambar dan video yang digunakan
-└── README.md        # Dokumentasi proyek
+├── index.html          # Website Akaza yang sudah ada
+├── style.css           # Gaya website Akaza
+├── script.js           # Interaksi website Akaza
+├── pilih.html          # Halaman pilihan Akaza atau Naruto
+├── pilih.css           # Gaya halaman pilihan
+├── img/                # Gambar dan video website Akaza
+├── naruto/
+│   ├── index.html      # Website Naruto dan Sasuke
+│   ├── style.css       # Gaya khusus website Naruto
+│   ├── script.js       # Interaksi khusus website Naruto
+│   └── img/            # Aset khusus website Naruto
+└── README.md           # Dokumentasi proyek
 ```
 
 ## 🌐 Temukan Saya

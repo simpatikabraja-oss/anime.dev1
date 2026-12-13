@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pilih perjalanan anime fan-made yang ingin kamu jelajahi."
+    />
+    <meta name="theme-color" content="#09090e" />
+    <title>Pilih Perjalanan — Braja Design</title>
+    <link rel="stylesheet" href="pilih.css" />
+  </head>
+  <body>
+    <main class="universe-picker">
+      <header class="picker-heading">
+        <p class="eyebrow">BRAJA DESIGN · FAN-MADE WORLDS</p>
+        <h1>Pilih <span>perjalananmu</span></h1>
+        <p class="intro">
+          Dua dunia, dua perjalanan. Pilih cerita yang ingin kamu jelajahi.
+        </p>
+      </header>
+
+      <nav class="universe-options" aria-label="Pilih website">
+        <a class="universe-card akaza-card" href="index.html">
+          <span class="card-number">01 / EXISTING WORLD</span>
+          <span class="card-title">Akaza</span>
+          <span class="card-description">
+            Masuki arsip karakter dan dunia Kimetsu no Yaiba.
+          </span>
+          <span class="card-action">Buka perjalanan <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="universe-card naruto-card" href="naruto/index.html">
+          <span class="card-number">02 / NEW JOURNEY</span>
+          <span class="card-title">Naruto</span>
+          <span class="card-description">
+            Ikuti perjalanan Naruto dan Sasuke menuju persahabatan dan cita-cita Hokage.
+          </span>
+          <span class="card-action">Buka perjalanan <span aria-hidden="true">↗</span></span>
+        </a>
+      </nav>
+
+      <footer class="picker-footer">
+        <span>Proyek penggemar tidak resmi.</span>
+        <span>© <span data-year>2026</span> Braja Design</span>
+      </footer>
+    </main>
+    <script>
+      document.querySelector("[data-year]").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

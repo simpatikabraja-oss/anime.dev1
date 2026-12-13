@@ -1,5 +1,15 @@
 {
   "recommendations": [
-    "ritwickdey.LiveServer"
+    "ritwickdey.LiveServer",
+    "esbenp.prettier-vscode",
+    "editorconfig.editorconfig",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "streetsidesoftware.code-spell-checker",
+    "christian-kohler.path-intellisense",
+    "gruntfuggly.todo-tree",
+    "oderwat.indent-rainbow",
+    "yzhang.markdown-all-in-one",
+    "PKief.material-icon-theme"
   ]
 }
