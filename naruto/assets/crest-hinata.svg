@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lambang mata Byakugan">
+  <rect width="200" height="200" fill="#101410"/>
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#f5f1e8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 100c16-26 34-38 56-38s40 12 56 38c-16 26-34 38-56 38s-40-12-56-38z"/>
+  </g>
+  <g fill="none" stroke="#9fc8e0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="16"/>
+    <circle cx="100" cy="100" r="6"/>
+  </g>
+</svg>

@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Konoha layer — design system for the Naruto universe
+   Shared by naruto/index.html and the project world picker.
+   Palette, type, surface rules and the cinematic scene layers.
+   ========================================================================== */
+
+:root {
+  /* Surfaces: one neutral ramp, tinted toward night forest */
+  --night-900: #0a0d0a;
+  --night-800: #101410;
+  --night-700: #151a15;
+  --night-600: #1a211a;
+  --night-500: #212a21;
+
+  /* Hairlines */
+  --line: rgba(245, 241, 232, 0.08);
+  --line-strong: rgba(245, 241, 232, 0.16);
+
+  /* Text roles: primary, secondary, muted */
+  --text: #f5f1e8;
+  --text-2: rgba(245, 241, 232, 0.66);
+  --text-3: rgba(245, 241, 232, 0.42);
+
+  /* One accent for the chrome, plus the secondary and highlight from Konoha */
+  --ember: #ff7a00;
+  --ember-ink: #1b0f02;
+  --forest: #244b35;
+  --gold: #d9b66f;
+
+  /* Type */
+  --display: "Oswald", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Radii: controls, cards, panels */
+  --r-control: 8px;
+  --r-card: 14px;
+  --r-panel: 18px;
+
+  /* Motion: one curve */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fast: 140ms;
+  --base: 240ms;
+  --slow: 520ms;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body.konoha {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--night-800);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+.konoha a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.konoha :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.konoha h1,
+.konoha h2,
+.konoha h3,
+.konoha h4 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.konoha p {
+  margin: 0;
+}
+
+.konoha figure,
+.konoha blockquote {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--text);
+  color: var(--night-900);
+  border-radius: var(--r-control);
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform var(--fast) var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* --- Shared type helpers ------------------------------------------------- */
+
+/* Small label above a heading. Sentence case, no wide tracking. */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  flex: none;
+}
+
+/* Section heading block: label, title, one supporting line. */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 60ch;
+}
+
+.section-head h2 {
+  font-size: clamp(30px, 4.4vw, 54px);
+}
+
+.section-head p {
+  color: var(--text-2);
+  max-width: 54ch;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  background: none;
+  transition: background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.btn-primary {
+  background: var(--ember);
+  color: var(--ember-ink);
+}
+
+.btn-primary:hover {
+  background: #ff8f2b;
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(245, 241, 232, 0.32);
+  background: rgba(245, 241, 232, 0.04);
+}
+
+.btn-quiet {
+  padding: 0 4px;
+  min-height: 36px;
+  color: var(--text-2);
+}
+
+.btn-quiet:hover {
+  color: var(--text);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* A control that carries the accent as a thin rule, not a glow. */
+.rule-accent {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--ember);
+  border-radius: 1px;
+}
+
+/* --- Scene: cinematic Konoha background ---------------------------------- */
+/* Built entirely in CSS + SVG so it needs no photographic assets.
+   Only transform and opacity animate, and only while on screen. */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--night-800);
+}
+
+/* One tone shift inside the neutral ramp: a slightly cooler sky above. */
+.scene-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #121812 0%, #101410 46%, #0b0e0b 100%);
+}
+
+/* Moon: flat disc, no glow bloom. */
+.scene-moon {
+  position: absolute;
+  top: 11vh;
+  right: 12vw;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #e8e3d6;
+  opacity: 0.86;
+}
+
+.scene-moon::after {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 241, 232, 0.11) 0%,
+    rgba(245, 241, 232, 0) 68%
+  );
+}
+
+/* Hokage mountain silhouette, drawn as an inline SVG background. */
+.scene-ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34vh;
+  height: 44vh;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+  opacity: 0.9;
+}
+
+.scene-ridge-far {
+  background-image: url("ridge-far.svg");
+  opacity: 0.55;
+}
+
+.scene-ridge-near {
+  background-image: url("ridge-near.svg");
+}
+
+/* Forest line at the bottom edge. */
+.scene-forest {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40vh;
+  background-image: url("forest.svg");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+}
+
+/* Slow ground fog: two wide soft bands, drifting a few pixels. */
+.scene-fog {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 46vh;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(245, 241, 232, 0.07) 0%,
+    rgba(245, 241, 232, 0) 70%
+  );
+  will-change: transform;
+}
+
+.scene-fog-a {
+  bottom: 6vh;
+  animation: fog-drift-a 26s linear infinite;
+}
+
+.scene-fog-b {
+  bottom: 22vh;
+  height: 34vh;
+  opacity: 0.6;
+  animation: fog-drift-b 34s linear infinite;
+}
+
+@keyframes fog-drift-a {
+  0% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0);
+  }
+}
+
+@keyframes fog-drift-b {
+  0% {
+    transform: translate3d(2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2%, 1%, 0);
+  }
+  100% {
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+/* Chakra particles and drifting leaves share one layer. */
+.scene-motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mote {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -6vh;
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: mote-rise var(--dur, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.mote.is-chakra {
+  background: var(--ember);
+  box-shadow: none;
+}
+
+@keyframes mote-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  12% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 20px), -104vh, 0) scale(1);
+  }
+}
+
+/* Leaf: a small rotated square with two cut corners, like a leaf plan view. */
+.leaf {
+  position: absolute;
+  left: var(--x, 50%);
+  top: -8vh;
+  width: 12px;
+  height: 12px;
+  background: var(--forest);
+  border-radius: 12px 2px 12px 2px;
+  opacity: 0;
+  animation: leaf-fall var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.leaf.is-lit {
+  background: #3f6b4d;
+}
+
+@keyframes leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 40px) * -0.6), 54vh, 0) rotate(180deg);
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 40px), 116vh, 0) rotate(420deg);
+  }
+}
+
+/* A soft vignette keeps content readable over the scene. */
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse at 50% 30%,
+      rgba(10, 13, 10, 0) 0%,
+      rgba(10, 13, 10, 0.55) 78%
+    ),
+    linear-gradient(180deg, rgba(10, 13, 10, 0.5) 0%, rgba(10, 13, 10, 0) 30%);
+}
+
+/* --- Reveal on scroll ---------------------------------------------------- */
+
+/* Content must never depend on script or motion to be readable: this is
+   only hidden while the script that reveals it is active. */
+.js-motion .reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+}
+
+.js-motion .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tab hidden: the scene stops without losing its position. */
+.scene-motes.is-paused .mote,
+.scene-motes.is-paused .leaf,
+.scene.is-paused .scene-fog {
+  animation-play-state: paused;
+}/* --- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mote,
+  .leaf,
+  .scene-fog {
+    animation: none;
+  }
+
+  .mote,
+  .leaf {
+    opacity: 0.35;
+  }
+
+  .js-motion .reveal,
+  .js-motion .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Smaller scenes on phones so nothing crowds the copy. */
+@media (max-width: 720px) {
+  .scene-moon {
+    top: 7vh;
+    right: 10vw;
+    width: 62px;
+    height: 62px;
+  }
+
+  .scene-ridge {
+    bottom: 28vh;
+    height: 32vh;
+  }
+
+  .scene-forest {
+    height: 30vh;
+  }
+
+  .scene-fog-b {
+    display: none;
+  }
+}

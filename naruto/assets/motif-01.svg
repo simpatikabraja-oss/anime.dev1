@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Dua siluet berdiri di depan gerbang Akademi Ninja" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="400" fill="#101410"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 340h560"/>
+    <path d="M170 340V168M470 340V168M140 168h360"/>
+    <path d="M110 168V120M530 168V120M96 120h448"/>
+    <circle cx="250" cy="252" r="22"/>
+    <path d="M250 274v66M228 300h44"/>
+    <circle cx="390" cy="252" r="22"/>
+    <path d="M390 274v66M368 300h44"/>
+  </g>
+  <g fill="none" stroke="#d9b66f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 340V168M470 340V168"/>
+    <path d="M186 300h120"/>
+  </g>
+</svg>

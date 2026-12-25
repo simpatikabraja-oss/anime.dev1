@@ -34,7 +34,7 @@ items:
     reason: "Discovery karakter, metadata, UX lintas perangkat."
     source: "step1"
 
-  - id: virtual-ai-companion-landing-pages
+  - id: virtual-ai-companion-landing-pagesn
     name: "Virtual Character / AI Companion Landing Pages"
     type: "ai-virtual-persona-product"
     reason: "Tren 2026: persona interaktif, chat/identitas web-native."

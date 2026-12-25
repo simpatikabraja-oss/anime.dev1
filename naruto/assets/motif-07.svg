@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Dua jalur bergabung di bawah matahari terbit" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="400" fill="#101410"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 352h560"/>
+    <path d="M110 352C200 300 250 240 320 224s120-8 210-32"/>
+    <path d="M110 352C200 316 250 268 320 260s120 8 210-30"/>
+    <path d="M320 224a58 58 0 0 1 0 116"/>
+    <path d="M320 96v-36M232 130l-24-26M408 130l24-26"/>
+  </g>
+  <g fill="none" stroke="#d9b66f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 352C200 300 250 240 320 224s120-8 210-32"/>
+    <path d="M320 224a58 58 0 0 1 0 116"/>
+  </g>
+</svg>

@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Anime universe portal — the project homepage
+   Two worlds side by side. Each keeps its own visual identity; the chrome
+   stays quiet. Loads after konoha.css for the shared tokens and buttons.
+   ========================================================================== */
+
+.portal-page {
+  background: var(--night-900);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- Masthead ------------------------------------------------------------ */
+
+.masthead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(20px, 5vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Signature detail: a leaf mark, drawn once and reused as the favicon idea. */
+.masthead-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 14px 2px 14px 2px;
+  background: var(--forest);
+  border: 1px solid rgba(63, 107, 77, 0.7);
+  flex: none;
+}
+
+.masthead-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* --- Portal grid --------------------------------------------------------- */
+
+.portal {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+/* The seam between the two worlds: a hairline that carries the accent. */
+.seam {
+  position: relative;
+  background: var(--line);
+}
+
+.seam i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 64px;
+  border-radius: 2px;
+  background: var(--ember);
+  transform: translate(-50%, -50%);
+}
+
+/* --- World panel --------------------------------------------------------- */
+
+.world {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(78vh, 720px);
+  padding: clamp(28px, 4vw, 56px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Art sits behind the copy and only shifts a few pixels on hover. */
+.world-art {
+  position: absolute;
+  inset: -3%;
+  z-index: -1;
+  transition: transform var(--slow) var(--ease);
+}
+
+.world-art-layer,
+.world-art-ridge,
+.world-art-forest,
+.world-art-fog,
+.world-art-grade {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.world-art-grade {
+  background: linear-gradient(180deg, rgba(10, 13, 10, 0.15) 0%, rgba(10, 13, 10, 0.92) 78%);
+}
+
+/* Demon Slayer side: dark cinematic, red cast, Akaza artwork. */
+.world-demon .world-art-layer {
+  background-image: url("img/akaza8.webp");
+  background-position: 50% 22%;
+  filter: saturate(0.72) contrast(1.06) brightness(0.72);
+}
+
+.world-demon .world-art-grade {
+  background: linear-gradient(180deg, rgba(12, 6, 8, 0.2) 0%, rgba(12, 6, 8, 0.9) 76%),
+    linear-gradient(90deg, rgba(224, 36, 60, 0.16) 0%, rgba(224, 36, 60, 0) 60%);
+}
+
+/* Naruto side: Konoha scene assembled from the same SVG pieces as the
+   universe page, so the identity carries through. */
+.world-naruto .world-art {
+  background: linear-gradient(180deg, #141c15 0%, #101410 60%, #0b0e0b 100%);
+}
+
+.world-naruto .world-art-ridge {
+  bottom: 34%;
+  top: auto;
+  height: 46%;
+  background-image: url("naruto/assets/ridge-near.svg");
+  background-position: bottom center;
+  opacity: 0.9;
+}
+
+.world-naruto .world-art-forest {
+  top: auto;
+  height: 46%;
+  background-image: url("naruto/assets/forest.svg");
+  background-position: bottom center;
+}
+
+.world-naruto .world-art-fog {
+  top: auto;
+  bottom: 18%;
+  height: 34%;
+  background-image: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(245, 241, 232, 0.09) 0%,
+    rgba(245, 241, 232, 0) 72%
+  );
+}
+
+.world-naruto .world-art-grade {
+  background: linear-gradient(180deg, rgba(10, 13, 10, 0.15) 0%, rgba(10, 13, 10, 0.88) 78%);
+}
+
+.world:hover .world-art,
+.world.is-focus .world-art {
+  transform: translate3d(0, -6px, 0);
+}
+
+/* The whole panel is the link target, so the card is one click anywhere. */
+.world-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 0;
+}
+
+.world:focus-within {
+  outline: none;
+}
+
+/* Focus ring on the panel, not on the invisible overlay. */
+.world-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -6px;
+  border-radius: 4px;
+}
+
+/* --- World copy ---------------------------------------------------------- */
+
+.world-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 42ch;
+}
+
+.world-title {
+  font-size: clamp(40px, 7vw, 84px);
+}
+
+.world-line {
+  color: var(--text-2);
+  font-size: 15px;
+  max-width: 40ch;
+}
+
+.world-facts {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  max-width: 34ch;
+}
+
+.world-facts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.world-facts li span:first-child {
+  color: var(--text-3);
+}
+
+.world-facts li span:last-child {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+
+.world-cta {
+  margin-top: 10px;
+}
+
+.world-cta .btn {
+  pointer-events: none;
+}
+
+.world:hover .world-cta .btn-primary {
+  background: #ff8f2b;
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.portal-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px clamp(20px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.portal-foot-nav a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color var(--fast) var(--ease), text-decoration-color var(--fast) var(--ease);
+}
+
+.portal-foot-nav a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .portal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seam {
+    height: 1px;
+  }
+
+  .seam i {
+    top: 50%;
+    left: 24px;
+    width: 64px;
+    height: 3px;
+    transform: translateY(-50%);
+  }
+
+  .world {
+    min-height: 62vh;
+  }
+
+  .world-naruto .world-art-ridge {
+    height: 40%;
+  }
+}
+
+@media (max-width: 600px) {
+  .masthead {
+    padding: 16px 20px;
+  }
+
+  .world {
+    min-height: 68vh;
+    padding: 24px 20px 28px;
+  }
+
+  .world-title {
+    font-size: clamp(38px, 13vw, 52px);
+  }
+
+  .world-copy {
+    max-width: none;
+  }
+
+  .world-facts {
+    max-width: none;
+  }
+
+  .portal-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

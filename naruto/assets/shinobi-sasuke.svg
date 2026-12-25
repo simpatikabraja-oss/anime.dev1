@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-label="Siluet Sasuke Uchiha">
+  <g fill="none" stroke="#747da8" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+    <path d="M300 96l-26 34 30 12-34 40 28 14-30 44"/>
+    <path d="M58 132l24 30-26 16 30 36-24 20"/>
+  </g>
+  <g fill="#0d120e">
+    <path d="M70 520c4-112 32-180 90-200h40c58 20 86 88 90 200z"/>
+    <path d="M162 258h36v58h-36z"/>
+    <ellipse cx="180" cy="192" rx="62" ry="74"/>
+  </g>
+  <g fill="#0d120e">
+    <path d="M118 130l-10-68 30 52z"/>
+    <path d="M146 108l6-76 26 66z"/>
+    <path d="M182 100l20-66 18 72z"/>
+    <path d="M214 116l34-52 4 62z"/>
+    <path d="M126 214c-8 66 4 122 22 172l-46-30-14-118z"/>
+    <path d="M234 214c8 66-4 122-22 172l46-30 14-118z"/>
+  </g>
+  <path d="M120 140c26-22 74-30 118-14l-10 62c-30-24-74-26-118-14z" fill="#0d120e"/>
+  <path d="M244 158c14 34 18 76 8 112l-56-14z" fill="#0d120e"/>
+  <g>
+    <path d="M104 244h152c14 0 24 10 24 24v18c0 14-10 24-24 24H104z" fill="#141a15"/>
+    <path d="M104 268h150" stroke="#244b35" stroke-width="3"/>
+  </g>
+  <g fill="#d0343a">
+    <circle cx="152" cy="196" r="7"/>
+    <circle cx="212" cy="196" r="7"/>
+  </g>
+  <g fill="none" stroke="#8f7ae6" stroke-width="2" opacity="0.7">
+    <circle cx="152" cy="196" r="12"/>
+    <circle cx="212" cy="196" r="12"/>
+  </g>
+</svg>

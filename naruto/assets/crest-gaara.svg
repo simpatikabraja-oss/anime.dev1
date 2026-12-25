@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lambang lingkaran pasir bertingkat">
+  <rect width="200" height="200" fill="#101410"/>
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#f5f1e8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="54"/>
+    <circle cx="100" cy="100" r="34"/>
+  </g>
+  <g fill="none" stroke="#d9b66f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 128c0-24 17-42 38-42s38 18 38 42c0 14-17 22-38 22s-38-8-38-22z"/>
+    <path d="M100 86V64"/>
+  </g>
+</svg>

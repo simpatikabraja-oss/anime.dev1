@@ -5,311 +5,735 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Perjalanan fan-made Naruto dan Sasuke dari rivalitas menuju ikatan yang pulih dan cita-cita Hokage."
+      content="Naruto Universe: perjalanan Naruto dan Sasuke dari Akademi sampai Lembah Akhir, tujuh fase cerita dan delapan karakter Konoha."
     />
-    <meta name="theme-color" content="#07070c" />
-    <title>Braja Design — Naruto & Sasuke</title>
+    <meta name="theme-color" content="#101410" />
+    <title>Naruto Universe — Ikatan yang Mengubah Dunia Shinobi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho+B1:wght@600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="assets/konoha.css" />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add("js-motion");
+    </script>
   </head>
-  <body>
-    <a class="skip-link" href="#naruto">Langsung ke konten</a>
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"></div>
-    <div class="loader" aria-hidden="true">
-      <div class="loader-num"><span data-loader-count>0</span>%</div>
-      <div class="loader-bar"><i></i></div>
-    </div>
-    <div class="progress" aria-hidden="true"></div>
 
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="#naruto">Naruto</a>
-      <a href="#sasuke">Sasuke</a>
-      <a href="#bond">Ikatan</a>
-      <a href="#journey">Perjalanan</a>
-      <a href="#dossier">Dossier</a>
-      <a href="#end">Akhir</a>
-    </nav>
+  <body class="konoha universe">
+    <a class="skip-link" href="#hero">Langsung ke konten</a>
+
+    <!-- Cinematic Konoha backdrop, drawn in CSS and SVG -->
+    <div class="scene" aria-hidden="true">
+      <span class="scene-sky"></span>
+      <span class="scene-moon"></span>
+      <span class="scene-ridge scene-ridge-far"></span>
+      <span class="scene-ridge scene-ridge-near"></span>
+      <span class="scene-forest"></span>
+      <span class="scene-fog scene-fog-a"></span>
+      <span class="scene-fog scene-fog-b"></span>
+      <span class="scene-motes" data-motes></span>
+      <span class="scene-vignette"></span>
+    </div>
+
+    <div class="read-progress" aria-hidden="true"><i data-progress></i></div>
+
+    <header class="nav">
+      <a class="nav-brand" href="../index.html">
+        <span class="nav-mark" aria-hidden="true"></span>
+        Naruto Universe
+      </a>
+      <nav class="nav-links" aria-label="Navigasi halaman">
+        <a href="#bond">Ikatan</a>
+        <a href="#timeline">Perjalanan</a>
+        <a href="#characters">Karakter</a>
+      </nav>
+      <a class="nav-back" href="../index.html">Ganti dunia</a>
+    </header>
 
     <main>
-      <section class="hero hero-naruto" id="naruto" aria-labelledby="narutoTitle">
-        <div class="hero-art art-placeholder" role="img" aria-label="Placeholder gambar Naruto">
-          <span>Gambar akan ditambahkan</span>
-          <strong aria-hidden="true">火</strong>
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <p class="eyebrow">Konoha · Perjalanan seorang ninja</p>
-          <h1 class="hero-title" id="narutoTitle">NARUTO</h1>
-          <p class="hero-subtitle">Anak yang menolak menyerah pada mimpinya.</p>
-        </div>
-        <a class="scroll-hint" href="#sasuke">Scroll untuk memulai <span aria-hidden="true">↓</span></a>
-      </section>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="hero" aria-labelledby="heroTitle">
+        <div class="hero-stage" data-stage>
+          <figure class="shinobi shinobi-naruto" data-tilt>
+            <span class="shinobi-aura" aria-hidden="true"></span>
+            <img
+              src="assets/shinobi-naruto.svg"
+              alt="Siluet Naruto Uzumaki dengan aura chakra berwarna oranye"
+              width="360"
+              height="520"
+              decoding="async"
+            />
+            <figcaption class="shinobi-tag">
+              <span class="shinobi-name">Naruto Uzumaki</span>
+              <span class="shinobi-role">Chakra Kurama, sage mode</span>
+            </figcaption>
+          </figure>
 
-      <section class="character-feature feature-sasuke" id="sasuke" aria-labelledby="sasukeTitle">
-        <div class="feature-art art-placeholder" role="img" aria-label="Placeholder gambar Sasuke">
-          <span>Gambar akan ditambahkan</span>
-          <strong aria-hidden="true">影</strong>
-        </div>
-        <div class="feature-shade" aria-hidden="true"></div>
-        <div class="feature-copy">
-          <p class="eyebrow">Rival · Teman · Shinobi</p>
-          <h2 class="display-title" id="sasukeTitle">SASUKE</h2>
-          <p>
-            Sasuke memilih jalan yang berbeda. Di balik pertentangan mereka,
-            Naruto tetap percaya bahwa ikatan yang retak masih bisa ditemukan kembali.
-          </p>
-          <div class="chips">
-            <span>Rivalitas</span><span>Keputusan</span><span>Persahabatan</span>
+          <div class="hero-copy">
+            <p class="eyebrow" data-hero="1">Konoha · Lembah Akhir</p>
+            <h1 id="heroTitle" data-hero="2">
+              Ikatan yang mengubah dunia shinobi
+            </h1>
+            <p class="hero-line" data-hero="3">
+              Dua anak yatim, satu Akademi, dan satu janji yang bertahan melewati
+              perang. Ini tujuh fase yang membentuk Naruto dan Sasuke.
+            </p>
+            <div class="hero-actions" data-hero="4">
+              <a class="btn btn-primary" href="#timeline">
+                Lihat tujuh fase
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="#characters">Galeri karakter</a>
+            </div>
+            <dl class="hero-meta" data-hero="5">
+              <div><dt>Fase cerita</dt><dd>07</dd></div>
+              <div><dt>Karakter</dt><dd>08</dd></div>
+              <div><dt>Desa</dt><dd>Konoha</dd></div>
+            </dl>
           </div>
+
+          <figure class="shinobi shinobi-sasuke" data-tilt>
+            <span class="shinobi-aura" aria-hidden="true"></span>
+            <img
+              src="assets/shinobi-sasuke.svg"
+              alt="Siluet Sasuke Uchiha dengan aura Chidori dan Sharingan menyala"
+              width="360"
+              height="520"
+              decoding="async"
+            />
+            <figcaption class="shinobi-tag">
+              <span class="shinobi-name">Sasuke Uchiha</span>
+              <span class="shinobi-role">Chidori, Sharingan</span>
+            </figcaption>
+          </figure>
         </div>
+
+        <p class="scroll-hint" aria-hidden="true">
+          <span>Gulir</span>
+          <i></i>
+        </p>
       </section>
 
-      <div class="band" aria-hidden="true">
-        <div class="band-row">
-          <span>忍道</span><span class="out">Naruto</span><span>絆</span
-          ><span class="out">Sasuke</span><span>火影</span><span class="out">Konoha</span>
-        </div>
-      </div>
-
+      <!-- ================= THE BOND ================= -->
       <section class="bond" id="bond" aria-labelledby="bondTitle">
-        <header class="section-heading">
-          <p class="eyebrow">Dua jalan · Satu ikatan</p>
-          <h2 class="split-title" id="bondTitle">Rivalitas yang membentuk mereka.</h2>
-          <p>
-            Empat titik penting dalam perjalanan dua shinobi yang terus
-            berhadapan, namun tak pernah benar-benar saling melupakan.
-          </p>
-        </header>
-        <div class="bond-viewport">
-          <div class="bond-track">
-            <article class="bond-card">
-              <div class="bond-art art-placeholder" role="img" aria-label="Placeholder momen masa kecil Naruto dan Sasuke">
-                <span>Gambar akan ditambahkan</span><strong aria-hidden="true">01</strong>
-              </div>
-              <div class="bond-copy">
-                <span class="card-no">01</span><h3>Awal sebuah rivalitas</h3>
-                <p>Dua anak dengan kesepian yang berbeda tumbuh berdampingan di Konoha.</p>
-              </div>
-            </article>
-            <article class="bond-card">
-              <div class="bond-art art-placeholder" role="img" aria-label="Placeholder jalan Naruto dan Sasuke yang berbeda">
-                <span>Gambar akan ditambahkan</span><strong aria-hidden="true">02</strong>
-              </div>
-              <div class="bond-copy">
-                <span class="card-no">02</span><h3>Jalan yang berpisah</h3>
-                <p>Keputusan Sasuke membawa keduanya ke arah yang berlawanan.</p>
-              </div>
-            </article>
-            <article class="bond-card">
-              <div class="bond-art art-placeholder" role="img" aria-label="Placeholder pertemuan Naruto dan Sasuke">
-                <span>Gambar akan ditambahkan</span><strong aria-hidden="true">03</strong>
-              </div>
-              <div class="bond-copy">
-                <span class="card-no">03</span><h3>Tak berhenti mencari</h3>
-                <p>Naruto berpegang pada janji dan berusaha memahami pilihan sahabatnya.</p>
-              </div>
-            </article>
-            <article class="bond-card">
-              <div class="bond-art art-placeholder" role="img" aria-label="Placeholder persahabatan Naruto dan Sasuke yang pulih">
-                <span>Gambar akan ditambahkan</span><strong aria-hidden="true">04</strong>
-              </div>
-              <div class="bond-copy">
-                <span class="card-no">04</span><h3>Ikatan menemukan jalan</h3>
-                <p>Setelah pertentangan panjang, keduanya mulai melangkah kembali sebagai teman.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-        <p class="bond-hint">Scroll untuk menjelajah tiap bagian <span aria-hidden="true">↓</span></p>
-      </section>
-
-      <section class="quote" aria-label="Pengantar cerita">
-        <p>“Tak ada jalan yang benar-benar sendiri ketika seseorang terus percaya pada ikatan.”</p>
-        <span>— Catatan perjalanan</span>
-      </section>
-
-      <section class="stats" aria-label="Tema utama">
-        <div class="stat"><b>01</b><span>Mimpi menjadi Hokage</span></div>
-        <div class="stat"><b>02</b><span>Jalan yang berbeda</span></div>
-        <div class="stat"><b>∞</b><span>Ikatan yang bertahan</span></div>
-      </section>
-
-      <section class="timeline" id="journey" aria-labelledby="journeyTitle">
-        <header class="section-heading">
-          <p class="eyebrow">Satu perjalanan panjang</p>
-          <h2 class="split-title" id="journeyTitle">Dari rival menjadi teman.</h2>
-        </header>
-        <div class="timeline-list">
-          <article class="timeline-item">
-            <div class="timeline-art art-placeholder" role="img" aria-label="Placeholder gambar masa kecil di Konoha">
-              <span>Gambar akan ditambahkan</span><strong aria-hidden="true">01</strong>
-            </div>
-            <div class="timeline-copy">
-              <span class="eyebrow">Masa awal</span>
-              <h3>Belajar saling mengenal</h3>
-              <p>Di akademi dan dalam tim, persaingan perlahan tumbuh bersama rasa saling peduli.</p>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-art art-placeholder" role="img" aria-label="Placeholder gambar perpisahan Naruto dan Sasuke">
-              <span>Gambar akan ditambahkan</span><strong aria-hidden="true">02</strong>
-            </div>
-            <div class="timeline-copy">
-              <span class="eyebrow">Jalan terpisah</span>
-              <h3>Tak menyerah pada sahabat</h3>
-              <p>Naruto terus tumbuh, membawa tekad untuk suatu hari mengerti dan menghentikan Sasuke.</p>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-art art-placeholder" role="img" aria-label="Placeholder gambar Naruto dan Sasuke berdamai">
-              <span>Gambar akan ditambahkan</span><strong aria-hidden="true">03</strong>
-            </div>
-            <div class="timeline-copy">
-              <span class="eyebrow">Ikatan pulih</span>
-              <h3>Memilih saling percaya</h3>
-              <p>Perjalanan panjang memberi ruang bagi keduanya untuk berdamai dengan masa lalu dan melangkah lagi.</p>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-art art-placeholder" role="img" aria-label="Placeholder gambar Naruto sebagai Hokage">
-              <span>Gambar akan ditambahkan</span><strong aria-hidden="true">04</strong>
-            </div>
-            <div class="timeline-copy">
-              <span class="eyebrow">Cita-cita</span>
-              <h3>Menjadi Hokage</h3>
-              <p>Mimpi Naruto berkembang menjadi tekad untuk melindungi desa dan orang-orang yang ia sayangi.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="dossier" id="dossier" aria-labelledby="dossierTitle">
-        <div class="dossier-bg" aria-hidden="true"></div>
-        <div class="dossier-shell">
-          <header class="dossier-head">
-            <div>
-              <p class="eyebrow">Character Dossier</p>
-              <h2 id="dossierTitle">Konoha <em>Archive</em></h2>
-            </div>
-            <div class="dossier-tabs-wrap">
-              <div class="dossier-tabs" role="tablist" aria-label="Pilih karakter">
-                <button class="dossier-tab is-active" id="tab-naruto" type="button" role="tab" aria-selected="true" aria-controls="panel-naruto" tabindex="0" data-character="0">Naruto</button>
-                <button class="dossier-tab" id="tab-sasuke" type="button" role="tab" aria-selected="false" aria-controls="panel-sasuke" tabindex="-1" data-character="1">Sasuke</button>
-              </div>
-              <span class="keyhint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> ganti</span>
-            </div>
+        <div class="bond-inner">
+          <header class="section-head reveal">
+            <p class="eyebrow">Dua sisi satu koin</p>
+            <h2 id="bondTitle">Kenalan yang jadi saingan, lalu jadi alasan</h2>
+            <p>
+              Naruto tumbuh tanpa siapa pun, Sasuke kehilangan semuanya. Yang
+              memisahkan mereka bukan kekuatan, tapi cara masing-masing menjawab
+              rasa kehilangan itu.
+            </p>
           </header>
 
-          <div class="dossier-panels">
-            <article class="dossier-panel" id="panel-naruto" role="tabpanel" aria-labelledby="tab-naruto" data-panel="0">
-              <div class="dossier-main">
-                <div class="dossier-info">
-                  <p class="eyebrow">Ninja · Konoha</p>
-                  <h3>Naruto Uzumaki</h3>
-                  <p>
-                    Berisik, keras kepala, dan selalu bangkit setelah jatuh.
-                    Tekadnya tumbuh dari keinginan sederhana untuk diakui menjadi
-                    cita-cita melindungi seluruh desa.
-                  </p>
-                  <div class="dossier-tags"><span>Tekad</span><span>Persahabatan</span><span>Hokage</span></div>
-                  <div class="ability-list">
-                    <div><span>01</span><strong>Pantang menyerah</strong></div>
-                    <div><span>02</span><strong>Memahami orang lain</strong></div>
-                    <div><span>03</span><strong>Melindungi Konoha</strong></div>
-                  </div>
-                </div>
-                <div class="dossier-art art-placeholder" role="img" aria-label="Placeholder potret Naruto">
-                  <span>Gambar akan ditambahkan</span><strong aria-hidden="true">うずまき</strong>
-                </div>
-              </div>
-              <div class="dossier-gallery">
-                <div class="gallery-heading"><h4>Gallery · Naruto</h4><span>3 momen</span></div>
-                <div class="gallery-grid">
-                  <div class="gallery-placeholder art-placeholder" role="img" aria-label="Placeholder gambar Naruto 1"><span>Gambar akan ditambahkan</span></div>
-                  <div class="gallery-placeholder art-placeholder" role="img" aria-label="Placeholder gambar Naruto 2"><span>Gambar akan ditambahkan</span></div>
-                  <div class="gallery-placeholder art-placeholder" role="img" aria-label="Placeholder gambar Naruto 3"><span>Gambar akan ditambahkan</span></div>
-                </div>
-              </div>
+          <div class="bond-pair">
+            <article class="bond-side bond-side-naruto reveal">
+              <p class="eyebrow">Naruto</p>
+              <h3>Ingin diakui</h3>
+              <p>
+                Dikucilkan sejak lahir, ia memilih jalan yang paling keras:
+                membuat seluruh desa mengakuinya dengan usahanya sendiri. Chakra
+                Kurama yang membuatnya dijauhi berubah jadi kekuatan yang
+                melindungi semua orang.
+              </p>
+              <ul class="bond-facts">
+                <li><span>Elemen</span><span>Angin</span></li>
+                <li><span>Jalur</span><span>Klan Namikaze</span></li>
+                <li><span>Tujuan</span><span>Hokage</span></li>
+              </ul>
             </article>
 
-            <article class="dossier-panel" id="panel-sasuke" role="tabpanel" aria-labelledby="tab-sasuke" data-panel="1" hidden>
-              <div class="dossier-main">
-                <div class="dossier-info">
-                  <p class="eyebrow">Ninja · Konoha</p>
-                  <h3>Sasuke Uchiha</h3>
-                  <p>
-                    Seorang shinobi berbakat yang menjalani jalan penuh konflik.
-                    Hubungannya dengan Naruto menguji batas rivalitas sekaligus
-                    membuka peluang untuk kembali berdamai.
-                  </p>
-                  <div class="dossier-tags"><span>Rivalitas</span><span>Keputusan</span><span>Ikatan</span></div>
-                  <div class="ability-list">
-                    <div><span>01</span><strong>Fokus dan disiplin</strong></div>
-                    <div><span>02</span><strong>Keberanian memilih</strong></div>
-                    <div><span>03</span><strong>Menemukan jalan pulang</strong></div>
-                  </div>
-                </div>
-                <div class="dossier-art sasuke-art art-placeholder" role="img" aria-label="Placeholder potret Sasuke">
-                  <span>Gambar akan ditambahkan</span><strong aria-hidden="true">うちは</strong>
-                </div>
-              </div>
-              <div class="dossier-gallery">
-                <div class="gallery-heading"><h4>Gallery · Sasuke</h4><span>3 momen</span></div>
-                <div class="gallery-grid">
-                  <div class="gallery-placeholder sasuke-art art-placeholder" role="img" aria-label="Placeholder gambar Sasuke 1"><span>Gambar akan ditambahkan</span></div>
-                  <div class="gallery-placeholder sasuke-art art-placeholder" role="img" aria-label="Placeholder gambar Sasuke 2"><span>Gambar akan ditambahkan</span></div>
-                  <div class="gallery-placeholder sasuke-art art-placeholder" role="img" aria-label="Placeholder gambar Sasuke 3"><span>Gambar akan ditambahkan</span></div>
-                </div>
-              </div>
+            <article class="bond-side bond-side-sasuke reveal">
+              <p class="eyebrow">Sasuke</p>
+              <h3>Ingin membalas</h3>
+              <p>
+                Seluruh klannya dihapus dalam satu malam oleh kakaknya sendiri. Ia
+                menutup diri, mengejar kekuatan secepat mungkin, dan hampir
+                kehilangan segalanya yang tersisa untuk membalas dendam itu.
+              </p>
+              <ul class="bond-facts">
+                <li><span>Elemen</span><span>Api</span></li>
+                <li><span>Jalur</span><span>Klan Uchiha</span></li>
+                <li><span>Tujuan</span><span>Revolusi</span></li>
+              </ul>
             </article>
           </div>
 
-          <footer class="dossier-foot">
-            <p>Kerangka fan-made. Area gambar sengaja dikosongkan untuk diisi nanti.</p>
-            <div class="dossier-switcher">
-              <button class="switch-btn" type="button" data-prev>← Sebelumnya</button>
-              <span data-count>01 / 02</span>
-              <button class="switch-btn" type="button" data-next>Berikutnya →</button>
-            </div>
-          </footer>
+          <blockquote class="pull reveal">
+            <p>
+              "Aku tidak akan pernah menarik kembali kata-kataku. Itu jalan
+              ninjaku."
+            </p>
+            <cite>Janji Naruto di Lembah Akhir</cite>
+          </blockquote>
         </div>
       </section>
 
-      <section class="ending" id="end">
-        <div class="ending-mark" aria-hidden="true">絆</div>
-        <p class="eyebrow">Akhir · Sebuah awal baru</p>
-        <h2>Dua rival.<br /><span>Satu ikatan.</span></h2>
-        <p>Perjalanan mereka membuktikan bahwa persahabatan bisa bertahan melewati jalan yang paling jauh.</p>
-        <a class="end-link" href="#naruto">Kembali ke awal <span aria-hidden="true">↑</span></a>
+      <!-- ================= TIMELINE ================= -->
+      <section class="timeline" id="timeline" aria-labelledby="timelineTitle">
+        <div class="timeline-inner">
+          <header class="section-head reveal">
+            <p class="eyebrow">Tujuh fase</p>
+            <h2 id="timelineTitle">Dari Akademi sampai perdamaian</h2>
+            <p>
+              Setiap fase punya satu gambar yang bisa diperbesar. Buka dengan
+              klik, tutup dengan tombol Esc.
+            </p>
+          </header>
+
+          <ol class="phases">
+            <li class="phase reveal">
+              <div class="phase-no"><span>01</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-01.svg"
+                  data-zoom-title="01 — The Beginning"
+                  aria-label="Perbesar gambar fase The Beginning">
+                  <img src="assets/motif-01.svg" alt="Dua siluet murid berdiri di depan gerbang Akademi Ninja" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Akademi Ninja</p>
+                  <h3>The Beginning</h3>
+                  <p>
+                    Naruto dan Sasuke bertemu sebagai murid Akademi. Yang satu
+                    berisik dan tanpa dasar, yang satu diam dan paling unggul di
+                    kelas. Keduanya belum tahu bahwa mereka sama-sama sendirian.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="phase reveal">
+              <div class="phase-no"><span>02</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-02.svg"
+                  data-zoom-title="02 — Team 7"
+                  aria-label="Perbesar gambar fase Team 7">
+                  <img src="assets/motif-02.svg" alt="Empat anggota Tim 7 berbaris dengan lonceng latihan" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Genin · Tim Kakashi</p>
+                  <h3>Team 7</h3>
+                  <p>
+                    Mereka bergabung dengan Sakura dan Kakashi. Misi pertama,
+                    ujian Chunin, sampai misi menyelamatkan Kazekage pelan-pelan
+                    membentuk ikatan yang tidak dimiliki tim mana pun.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="phase reveal">
+              <div class="phase-no"><span>03</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-03.svg"
+                  data-zoom-title="03 — Rivalry"
+                  aria-label="Perbesar gambar fase Rivalry">
+                  <img src="assets/motif-03.svg" alt="Dua sosok shinobi berhadapan dalam rivalitas" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Ujian Chunin</p>
+                  <h3>Rivalry</h3>
+                  <p>
+                    Naruto mulai mengejar, Sasuke mulai mengakui. Tapi masa lalu
+                    Sasuke dan obsesinya pada kekuatan membuat hubungan mereka
+                    makin rumit, bukan makin dekat.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="phase reveal">
+              <div class="phase-no"><span>04</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-04.svg"
+                  data-zoom-title="04 — The Separation"
+                  aria-label="Perbesar gambar fase The Separation">
+                  <img src="assets/motif-04.svg" alt="Sosok meninggalkan gerbang desa saat malam" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Lembah Akhir</p>
+                  <h3>The Separation</h3>
+                  <p>
+                    Sasuke meninggalkan Konoha demi mengejar kekuatan. Naruto
+                    menyusul, kalah, dan berjanji akan membawanya pulang apa pun
+                    yang terjadi.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="phase reveal">
+              <div class="phase-no"><span>05</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-05.svg"
+                  data-zoom-title="05 — Years Apart"
+                  aria-label="Perbesar gambar fase Years Apart">
+                  <img src="assets/motif-05.svg" alt="Dua jalur pelatihan yang saling menjauh" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Dua setengah tahun</p>
+                  <h3>Years Apart</h3>
+                  <p>
+                    Naruto berlatih bersama Jiraiya, Sasuke menempuh jalannya
+                    sendiri bersama Orochimaru. Keduanya kembali jauh lebih kuat,
+                    dan jauh lebih asing satu sama lain.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="phase reveal">
+              <div class="phase-no"><span>06</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-06.svg"
+                  data-zoom-title="06 — The Final Confrontation"
+                  aria-label="Perbesar gambar fase The Final Confrontation">
+                  <img src="assets/motif-06.svg" alt="Dua kekuatan bertemu di lembah terakhir" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Perang Dunia Shinobi Keempat</p>
+                  <h3>The Final Confrontation</h3>
+                  <p>
+                    Setelah perang, mereka berhadapan sekali lagi. Bukan untuk
+                    gelar atau desa, tapi untuk menentukan siapa yang benar soal
+                    cara mengakhiri lingkaran kebencian.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="phase reveal">
+              <div class="phase-no"><span>07</span></div>
+              <div class="phase-body">
+                <button class="phase-art" type="button" data-zoom
+                  data-zoom-src="assets/motif-07.svg"
+                  data-zoom-title="07 — Reconciliation"
+                  aria-label="Perbesar gambar fase Reconciliation">
+                  <img src="assets/motif-07.svg" alt="Dua jalur bergabung di bawah matahari terbit" width="640" height="400" loading="lazy" decoding="async" />
+                  <span class="phase-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" stroke-linecap="round" /></svg>
+                  </span>
+                </button>
+                <div class="phase-copy">
+                  <p class="phase-meta">Setelah perang</p>
+                  <h3>Reconciliation</h3>
+                  <p>
+                    Keduanya akhirnya paham satu sama lain. Naruto jadi Hokage
+                    Ketujuh, Sasuke menjaga desa dari bayangan, dan lingkaran
+                    kebencian Uchiha berhenti di mereka.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= CHARACTERS ================= -->
+      <section class="characters" id="characters" aria-labelledby="charactersTitle">
+        <div class="characters-inner">
+          <header class="section-head reveal">
+            <p class="eyebrow">Delapan karakter</p>
+            <h2 id="charactersTitle">Wajah-wajah Konoha</h2>
+            <p>
+              Filter berdasarkan afiliasi, atau buka kartu untuk deskripsi dan
+              statistik lengkap.
+            </p>
+          </header>
+
+          <div class="filters" role="group" aria-label="Filter karakter">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="filter" type="button" data-filter="konoha" aria-pressed="false">Konoha</button>
+            <button class="filter" type="button" data-filter="akatsuki" aria-pressed="false">Akatsuki</button>
+            <button class="filter" type="button" data-filter="sunagakure" aria-pressed="false">Sunagakure</button>
+          </div>
+
+          <p class="filter-status" role="status" data-filter-status>
+            Menampilkan 8 dari 8 karakter.
+          </p>
+
+          <ul class="roster">
+            <!-- Naruto -->
+            <li class="card reveal" data-group="konoha" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Naruto Uzumaki">
+                <span class="card-art card-art-naruto">
+                  <img src="assets/shinobi-naruto.svg" alt="Siluet Naruto Uzumaki dengan aura chakra" width="360" height="520" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Naruto Uzumaki</span>
+                  <span class="card-epithet">Ninja Berisik dari Konoha</span>
+                </span>
+                <span class="card-tag">Konoha</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Host sembilan ekor sejak lahir, dijauhi seluruh desa, dan tetap
+                  memilih jalan yang membuatnya diakui. Dari murid terlemah di
+                  Akademi sampai Hokage Ketujuh.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Rasengan, Sage Mode, Mode Kurama</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Konohagakure, Tim 7</dd></div>
+                  <div><dt>Elemen</dt><dd>Angin</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 96%"></i><b>96</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 88%"></i><b>88</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 42%"></i><b>42</b></li>
+                  <li><span>Chakra</span><i style="--v: 100%"></i><b>100</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 74%"></i><b>74</b></li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Sasuke -->
+            <li class="card reveal" data-group="konoha" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Sasuke Uchiha">
+                <span class="card-art card-art-sasuke">
+                  <img src="assets/shinobi-sasuke.svg" alt="Siluet Sasuke Uchiha dengan aura Chidori" width="360" height="520" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Sasuke Uchiha</span>
+                  <span class="card-epithet">Pembalas Terakhir Klan Uchiha</span>
+                </span>
+                <span class="card-tag">Konoha</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Satu-satunya Uchiha yang tersisa setelah pembantaian klannya. Ia
+                  menempuh jalur gelap demi kekuatan, lalu menemukan bahwa balas
+                  dendam tidak pernah menyelesaikan apa pun.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Chidori, Sharingan, Amaterasu</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Konohagakure, Tim 7</dd></div>
+                  <div><dt>Elemen</dt><dd>Api dan Petir</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 92%"></i><b>92</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 90%"></i><b>90</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 95%"></i><b>95</b></li>
+                  <li><span>Chakra</span><i style="--v: 78%"></i><b>78</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 94%"></i><b>94</b></li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Sakura -->
+            <li class="card reveal" data-group="konoha" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Sakura Haruno">
+                <span class="card-art">
+                  <img src="assets/crest-sakura.svg" alt="Lambang kelima kelopak bunga sakura" width="200" height="200" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Sakura Haruno</span>
+                  <span class="card-epithet">Ninja Medis Terkuat Konoha</span>
+                </span>
+                <span class="card-tag">Konoha</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Dari murid yang paling tertinggal di timnya sampai ninja medis
+                  yang menyamai gurunya. Kekuatannya datang dari kontrol chakra
+                  yang presisi, bukan dari darah klan.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Ninjutsu medis, Byakugō, kekuatan chakra</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Konohagakure, Tim 7</dd></div>
+                  <div><dt>Elemen</dt><dd>Bumi dan Air</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 82%"></i><b>82</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 86%"></i><b>86</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 84%"></i><b>84</b></li>
+                  <li><span>Chakra</span><i style="--v: 72%"></i><b>72</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 98%"></i><b>98</b></li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Kakashi -->
+            <li class="card reveal" data-group="konoha" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Kakashi Hatake">
+                <span class="card-art">
+                  <img src="assets/crest-kakashi.svg" alt="Lambang petir di dalam lingkaran" width="200" height="200" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Kakashi Hatake</span>
+                  <span class="card-epithet">Ninja Peniru</span>
+                </span>
+                <span class="card-tag">Konoha</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Menyalin lebih dari seribu jurus lewat Sharingan hadiah dari
+                  temannya. Di balik sikap santainya, ia adalah pembimbing yang
+                  mengajarkan bahwa yang meninggalkan rekan lebih rendah dari
+                  sampah.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Raikiri, Kamui, seribu jurus salinan</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Konohagakure, Anbu, Tim 7</dd></div>
+                  <div><dt>Elemen</dt><dd>Petir</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 94%"></i><b>94</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 88%"></i><b>88</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 86%"></i><b>86</b></li>
+                  <li><span>Chakra</span><i style="--v: 64%"></i><b>64</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 96%"></i><b>96</b></li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Gaara -->
+            <li class="card reveal" data-group="sunagakure" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Gaara">
+                <span class="card-art">
+                  <img src="assets/crest-gaara.svg" alt="Lambang lingkaran pasir bertingkat" width="200" height="200" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Gaara</span>
+                  <span class="card-epithet">Kazekage Kelima</span>
+                </span>
+                <span class="card-tag">Sunagakure</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Dibesarkan sebagai senjata hidup dan dibenci oleh desanya
+                  sendiri oleh karena itu. Naruto adalah orang pertama yang
+                  membuatnya paham bahwa ia bisa memilih jalan lain.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Kontrol pasir, perisai pasir absolut</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Sunagakure, Aliansi Shinobi</dd></div>
+                  <div><dt>Elemen</dt><dd>Bumi</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 90%"></i><b>90</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 62%"></i><b>62</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 58%"></i><b>58</b></li>
+                  <li><span>Chakra</span><i style="--v: 88%"></i><b>88</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 86%"></i><b>86</b></li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Itachi (spoiler) -->
+            <li class="card reveal" data-group="akatsuki" data-tilt data-spoiler-card>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Itachi Uchiha">
+                <span class="card-art">
+                  <img src="assets/crest-itachi.svg" alt="Lambang gerigi mata Sharingan" width="200" height="200" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Itachi Uchiha</span>
+                  <span class="card-epithet">Pengkhianat yang Menahan Beban</span>
+                </span>
+                <span class="card-tag">Akatsuki</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p class="spoiler-guard" data-spoiler>
+                  <strong>Peringatan spoiler.</strong> Deskripsi dan statistik di
+                  bawah membocorkan bagian penting cerita Itachi.
+                </p>
+                <div class="spoiler-body" data-spoiler-body hidden>
+                  <p>
+                    Ia membantai klannya atas perintah Konoha untuk mencegah
+                    perang saudara, lalu menanggung kebencian seluruh dunia
+                    sendirian supaya adiknya punya alasan untuk hidup.
+                  </p>
+                  <dl class="detail-grid">
+                    <div><dt>Kemampuan utama</dt><dd>Tsukuyomi, Amaterasu, Susanoo</dd></div>
+                    <div><dt>Afiliasi</dt><dd>Konohagakure, Akatsuki</dd></div>
+                    <div><dt>Elemen</dt><dd>Api</dd></div>
+                  </dl>
+                  <ul class="stats">
+                    <li><span>Ninjutsu</span><i style="--v: 95%"></i><b>95</b></li>
+                    <li><span>Taijutsu</span><i style="--v: 88%"></i><b>88</b></li>
+                    <li><span>Genjutsu</span><i style="--v: 100%"></i><b>100</b></li>
+                    <li><span>Chakra</span><i style="--v: 70%"></i><b>70</b></li>
+                    <li><span>Kecerdasan</span><i style="--v: 97%"></i><b>97</b></li>
+                  </ul>
+                </div>
+                <button class="btn btn-ghost spoiler-toggle" type="button" data-spoiler-toggle aria-expanded="false">
+                  Tampilkan detail
+                </button>
+              </div>
+            </li>
+
+            <!-- Hinata -->
+            <li class="card reveal" data-group="konoha" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Hinata Hyuga">
+                <span class="card-art">
+                  <img src="assets/crest-hinata.svg" alt="Lambang mata Byakugan" width="200" height="200" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Hinata Hyuga</span>
+                  <span class="card-epithet">Pewaris Klan Hyuga</span>
+                </span>
+                <span class="card-tag">Konoha</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Tumbuh tidak diyakini oleh keluarganya sendiri, ia menemukan
+                  keberaniannya dari mengamati Naruto. Pelan tapi pasti, ia
+                  berubah dari pengamat jadi salah satu shinobi paling tangguh
+                  di desanya.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Taijutsu lembut, Byakugan, Singa Ganda</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Konohagakure, Tim 8</dd></div>
+                  <div><dt>Elemen</dt><dd>Petir</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 74%"></i><b>74</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 92%"></i><b>92</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 60%"></i><b>60</b></li>
+                  <li><span>Chakra</span><i style="--v: 66%"></i><b>66</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 84%"></i><b>84</b></li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Jiraiya -->
+            <li class="card reveal" data-group="konoha" data-tilt>
+              <button class="card-open" type="button" data-open aria-label="Buka detail Jiraiya">
+                <span class="card-art">
+                  <img src="assets/crest-jiraiya.svg" alt="Lambang penanda Sage katak" width="200" height="200" loading="lazy" decoding="async" />
+                </span>
+                <span class="card-head">
+                  <span class="card-name">Jiraiya</span>
+                  <span class="card-epithet">Sage Katak Pervers</span>
+                </span>
+                <span class="card-tag">Konoha</span>
+              </button>
+              <div class="card-detail" hidden>
+                <p>
+                  Salah satu dari tiga Sannin legendaris, dan orang yang paling
+                  berjasa membentuk Naruto jadi shinobi. Ia mengorbankan hidupnya
+                  demi satu petunjuk tentang identitas musuh terbesar desa.
+                </p>
+                <dl class="detail-grid">
+                  <div><dt>Kemampuan utama</dt><dd>Sage Mode, Rasengan, panggilan katak</dd></div>
+                  <div><dt>Afiliasi</dt><dd>Konohagakure, Sannin</dd></div>
+                  <div><dt>Elemen</dt><dd>Api, Bumi, Air</dd></div>
+                </dl>
+                <ul class="stats">
+                  <li><span>Ninjutsu</span><i style="--v: 93%"></i><b>93</b></li>
+                  <li><span>Taijutsu</span><i style="--v: 80%"></i><b>80</b></li>
+                  <li><span>Genjutsu</span><i style="--v: 72%"></i><b>72</b></li>
+                  <li><span>Chakra</span><i style="--v: 90%"></i><b>90</b></li>
+                  <li><span>Kecerdasan</span><i style="--v: 91%"></i><b>91</b></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <p class="empty-note" data-empty hidden>
+            Tidak ada karakter pada afiliasi ini.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= END ================= -->
+      <section class="end" id="end" aria-labelledby="endTitle">
+        <div class="end-inner">
+          <p class="eyebrow reveal">Setelah tujuh fase</p>
+          <h2 id="endTitle" class="reveal">
+            Yang berubah bukan hanya dua orang, tapi desanya
+          </h2>
+          <p class="reveal">
+            Lingkaran kebencian yang diwariskan dari generasi ke generasi
+            berhenti pada mereka. Itu inti dari seluruh cerita ini.
+          </p>
+          <div class="end-actions reveal">
+            <a class="btn btn-ghost" href="../demonslayer.html">Buka dunia Demon Slayer</a>
+            <a class="btn btn-quiet" href="#hero">
+              Kembali ke atas
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-foot">
+          <p>Proyek fan-made. Karya asli milik pemegang haknya masing-masing.</p>
+          <p>Braja Design</p>
+        </footer>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-main">
-        <div>
-          <a class="footer-brand" href="../pilih.html">Braja Design</a>
-          <p>Proyek penggemar tidak resmi, dibuat dengan HTML, CSS, dan JavaScript.</p>
+    <!-- ================= OVERLAYS ================= -->
+    <div class="lightbox" data-lightbox hidden>
+      <div class="overlay-scrim" data-close-lightbox></div>
+      <figure class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <div class="overlay-head">
+          <h2 id="lightboxTitle" data-lightbox-title>Gambar</h2>
+          <button class="overlay-close" type="button" data-close-lightbox aria-label="Tutup gambar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
-        <nav aria-label="Navigasi footer">
-          <a href="#naruto">Naruto</a><a href="#sasuke">Sasuke</a>
-          <a href="#journey">Perjalanan</a><a href="#dossier">Dossier</a>
-          <a href="../pilih.html">Pilih cerita</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Braja Design</span>
-        <a href="#naruto">Kembali ke atas ↑</a>
-      </div>
-    </footer>
+        <img data-lightbox-img alt="" />
+      </figure>
+    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="script.js"></script>
+    <div class="modal" data-modal hidden>
+      <div class="overlay-scrim" data-close-modal></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="overlay-head">
+          <div>
+            <h2 id="modalTitle" data-modal-title>Karakter</h2>
+            <p class="modal-epithet" data-modal-epithet></p>
+          </div>
+          <button class="overlay-close" type="button" data-close-modal aria-label="Tutup detail karakter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" data-modal-body></div>
+      </div>
+    </div>
+
+    <button class="to-top" type="button" data-to-top aria-label="Kembali ke atas halaman" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="script.js" defer></script>
   </body>
 </html>

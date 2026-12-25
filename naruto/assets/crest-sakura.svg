@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lambang kelima kelopak bunga sakura">
+  <rect width="200" height="200" fill="#101410"/>
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#f5f1e8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="100.0" cy="70.0" rx="21" ry="15" transform="rotate(0 100.0 70.0)"/>
+    <ellipse cx="128.5" cy="90.7" rx="21" ry="15" transform="rotate(72 128.5 90.7)"/>
+    <ellipse cx="117.6" cy="124.3" rx="21" ry="15" transform="rotate(144 117.6 124.3)"/>
+    <ellipse cx="82.4" cy="124.3" rx="21" ry="15" transform="rotate(216 82.4 124.3)"/>
+    <ellipse cx="71.5" cy="90.7" rx="21" ry="15" transform="rotate(288 71.5 90.7)"/>
+  </g>
+  <g fill="none" stroke="#d98aa6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="9"/>
+  </g>
+</svg>

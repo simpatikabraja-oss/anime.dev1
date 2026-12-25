@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lambang petir di dalam lingkaran">
+  <rect width="200" height="200" fill="#101410"/>
+  <circle cx="100" cy="100" r="74" fill="none" stroke="#f5f1e8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 42v-16M100 174v-16M42 100H26M174 100h-16M60 60L48 48M140 60l12-12M60 140l-12 12M140 140l12 12"/>
+    <circle cx="100" cy="132" r="14"/>
+  </g>
+  <g fill="none" stroke="#8f9fd8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 52l-26 44h24l-8 40 32-46h-24z"/>
+  </g>
+</svg>

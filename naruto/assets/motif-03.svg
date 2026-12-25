@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Dua sosok berhadapan dalam rivalitas" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="400" fill="#101410"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 340h200M380 340h200"/>
+    <path d="M120 340V240a50 50 0 0 1 50-50h20"/>
+    <path d="M520 340V240a50 50 0 0 0-50-50h-20"/>
+    <path d="M300 150v200"/>
+    <circle cx="300" cy="120" r="26"/>
+  </g>
+  <g fill="none" stroke="#8f7ae6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M266 176l34 26-34 26 34 26-34 26"/>
+    <path d="M374 176l-34 26 34 26-34 26 34 26"/>
+  </g>
+</svg>

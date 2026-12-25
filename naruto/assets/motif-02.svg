@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Empat anggota Tim 7 berbaris" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="400" fill="#101410"/>
+  <g fill="none" stroke="#f5f1e8" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 320h560"/>
+    <path d="M130 320V200M210 320V182M290 320V190M370 320V176"/>
+    <path d="M430 210h130v58H430z"/>
+    <path d="M470 268c0 26 12 40 25 40s25-14 25-40"/>
+    <circle cx="495" cy="318" r="10"/>
+  </g>
+  <g fill="none" stroke="#ff7a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 320h560"/>
+    <path d="M210 182v60M370 176v60"/>
+  </g>
+</svg>
