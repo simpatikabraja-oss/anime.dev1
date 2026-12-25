@@ -19,7 +19,7 @@
   /* Text roles: primary, secondary, muted */
   --text: #f5f1e8;
   --text-2: rgba(245, 241, 232, 0.66);
-  --text-3: rgba(245, 241, 232, 0.42);
+  --text-3: rgba(245, 241, 232, 0.54);
 
   /* One accent for the chrome, plus the secondary and highlight from Konoha */
   --ember: #ff7a00;

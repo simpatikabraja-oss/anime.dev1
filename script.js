@@ -1322,7 +1322,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
         '<button class="dossier-skill-card" type="button" data-skill="' + skillIndex + '"' +
         ' aria-label="Lihat detail skill ' + escapeHTML(skill.name) + '">' +
         '<span class="dossier-skill-thumb">' +
-        '<img src="' + escapeHTML(skill.img) + '" alt="" loading="lazy" width="480" height="300">' +
+        '<img src="' + escapeHTML(skill.img) + '" alt="" aria-hidden="true" loading="lazy" width="480" height="300">' +
         '<span class="dossier-skill-no">' + escapeHTML(skill.no) + "</span></span>" +
         '<span class="dossier-skill-body">' +
         '<span class="dossier-skill-cat">' + escapeHTML(skill.category) + "</span>" +
@@ -1437,7 +1437,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
     '<div class="dossier-modal-card" role="document">' +
     '<button class="dossier-modal-close" type="button" data-skill-close aria-label="Tutup detail skill">×</button>' +
     '<div class="dossier-modal-grid">' +
-    '<div class="dossier-modal-art"><img data-skill-image src="" alt=""></div>' +
+    '<div class="dossier-modal-art"><img data-skill-image src="" alt="" aria-hidden="true"></div>' +
     '<div class="dossier-modal-body">' +
     '<span class="dossier-modal-kicker" data-skill-kicker></span>' +
     '<h3 id="dossierSkillTitle" data-skill-title></h3>' +
@@ -1461,7 +1461,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
     "</div>" +
     '<div class="dossier-lightbox-stage" data-lightbox-stage>' +
     '<button class="dossier-lightbox-arrow dossier-lightbox-prev" type="button" data-lightbox-prev aria-label="Gambar sebelumnya">‹</button>' +
-    '<img data-lightbox-image src="" alt="">' +
+    '<img data-lightbox-image src="" alt="" aria-hidden="true">' +
     '<button class="dossier-lightbox-arrow dossier-lightbox-next" type="button" data-lightbox-next aria-label="Gambar berikutnya">›</button>' +
     "</div>" +
     '<div class="dossier-lightbox-bottom">' +
@@ -1485,7 +1485,7 @@ document.getElementById("btnTop").addEventListener("click", () => {
     '<h3 id="dossier3DTitle" data-3d-title></h3>' +
     '<div class="dossier-3d-stage" data-3d-stage>' +
     '<model-viewer data-3d-model class="dossier-3d-model" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="0.7" exposure="1" interaction-prompt="auto" hidden></model-viewer>' +
-    '<img data-3d-image src="" alt="" loading="lazy">' +
+    '<img data-3d-image src="" alt="" aria-hidden="true" loading="lazy">' +
     '<div class="dossier-3d-fallback" data-3d-fallback hidden>' +
     '<p>Render 3D belum tersedia.</p>' +
     '<span>Tambahkan file gambar ke <code data-3d-path></code> atau model <code>.glb</code> untuk menampilkannya di sini.</span>' +
