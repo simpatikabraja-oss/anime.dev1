@@ -115,6 +115,7 @@
 
 .bond,
 .timeline,
+.galleries,
 .characters,
 .end {
   position: relative;
@@ -123,6 +124,7 @@
 
 .bond-inner,
 .timeline-inner,
+.galleries-inner,
 .characters-inner,
 .end-inner {
   max-width: 1200px;
@@ -574,6 +576,149 @@
 }
 
 /* ==========================================================================
+   MOVING GALLERIES
+   ========================================================================== */
+
+.gallery-lane {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.gallery-lane-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.gallery-lane-head h3 {
+  margin-top: 8px;
+  font-size: clamp(22px, 2.8vw, 30px);
+}
+
+.gallery-lane-head > p {
+  max-width: 34ch;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: right;
+}
+
+.gallery-kicker {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.gallery-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.gallery-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: gallery-travel 48s linear infinite;
+  will-change: transform;
+}
+
+.gallery-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+
+.gallery-track[data-slower] {
+  animation-duration: 76s;
+}
+
+.gallery-track:not(.is-looping) {
+  animation: none;
+}
+
+.gallery-viewport:hover .gallery-track,
+.gallery-track.is-paused {
+  animation-play-state: paused;
+}
+
+.gallery-sequence {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.gallery-shot {
+  position: relative;
+  display: block;
+  width: clamp(220px, 23vw, 280px);
+  aspect-ratio: 1.55 / 1;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--night-700);
+  color: var(--text);
+  font: inherit;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+}
+
+.gallery-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease);
+}
+
+.gallery-shot::after {
+  position: absolute;
+  inset: 34% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(6, 8, 6, 0.84));
+  content: "";
+  pointer-events: none;
+}
+
+.gallery-caption {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  color: #f5f1e8;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.gallery-shot:hover img,
+.gallery-shot:focus-visible img {
+  transform: scale(1.025);
+}
+
+.gallery-lane-sasuke .gallery-kicker {
+  color: #a7b9d8;
+}
+
+.gallery-lane-bond .gallery-kicker {
+  color: #c5ae80;
+}
+
+@keyframes gallery-travel {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
    CHARACTERS
    ========================================================================== */
 
@@ -660,32 +805,53 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 170px;
-  padding: 16px;
+  height: 232px;
+  padding: 0;
   background: var(--night-600);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
 .card-art img {
-  width: auto;
-  max-height: 168px;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 26%;
   transition: transform var(--slow) var(--ease);
 }
 
-/* Only the two leads get the character art treatment. */
 .card-art-naruto {
-  background: radial-gradient(circle at 50% 78%, rgba(255, 138, 43, 0.16) 0%, rgba(16, 20, 16, 0) 70%),
-    var(--night-600);
+  background: #211d19;
 }
 
 .card-art-sasuke {
-  background: radial-gradient(circle at 50% 78%, rgba(143, 122, 230, 0.16) 0%, rgba(16, 20, 16, 0) 70%),
-    var(--night-600);
+  background: #191c25;
+}
+
+.card[data-character="naruto"] { --character-accent: #e6a14a; }
+.card[data-character="sasuke"] { --character-accent: #9daee3; }
+.card[data-character="sakura"] { --character-accent: #d38b9e; }
+.card[data-character="kakashi"] { --character-accent: #aab4c1; }
+.card[data-character="gaara"] { --character-accent: #c07a5a; }
+.card[data-character="itachi"] { --character-accent: #bb777d; }
+.card[data-character="hinata"] { --character-accent: #aaa5d4; }
+.card[data-character="jiraiya"] { --character-accent: #d4a0a0; }
+
+.card::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--character-accent);
+  content: "";
+  pointer-events: none;
 }
 
 .card:hover .card-art img {
-  transform: translate3d(0, -4px, 0);
+  transform: translate3d(0, -2px, 0);
 }
 
 .card-head {
@@ -711,7 +877,7 @@
   padding: 0 18px 18px;
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--text-3);
+  color: var(--character-accent, var(--text-3));
 }
 
 /* Detail markup is reused inside the modal. */
@@ -909,9 +1075,58 @@
   width: 100%;
   height: auto;
   max-height: 72vh;
+  min-width: 0;
   object-fit: contain;
   border-radius: 10px;
   background: var(--night-800);
+}
+
+.lightbox-frame {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--night-800);
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.lightbox-arrow:hover:not(:disabled) {
+  border-color: rgba(245, 241, 232, 0.3);
+  background: var(--night-600);
+  color: var(--text);
+}
+
+.lightbox-arrow:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.lightbox-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lightbox-count {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .overlay-head {
@@ -1091,6 +1306,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .gallery-lane-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gallery-lane-head > p {
+    text-align: left;
+  }
+
   .detail-grid > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -1171,6 +1396,19 @@
     gap: 14px;
   }
 
+  .gallery-lane {
+    margin-top: 40px;
+  }
+
+  .gallery-sequence {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .gallery-shot {
+    width: min(78vw, 300px);
+  }
+
   .phase-no {
     display: flex;
     align-items: center;
@@ -1209,6 +1447,20 @@
 
   .lightbox-panel {
     max-height: 92vh;
+  }
+
+  .lightbox-frame {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 6px;
+  }
+
+  .lightbox-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lightbox-panel img {
+    max-height: 68vh;
   }
 
   .to-top {

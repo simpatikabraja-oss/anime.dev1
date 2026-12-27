@@ -7,7 +7,6 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* --- Deterministic spread so particles do not jump between reloads ------ */
   const rand = (index, salt) => {
@@ -22,8 +21,8 @@
 
   if (motesLayer) {
     const narrow = window.innerWidth < 720;
-    const moteCount = narrow ? 12 : 20;
-    const leafCount = narrow ? 8 : 14;
+    const moteCount = narrow ? 4 : 8;
+    const leafCount = narrow ? 0 : 4;
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < moteCount; i += 1) {
@@ -152,38 +151,6 @@
     });
   }
 
-  /* --- 3D tilt on character cards and the hero figures -------------------- */
-
-  if (finePointer && !reduceMotion) {
-    document.querySelectorAll("[data-tilt]").forEach((element) => {
-      const strength = element.classList.contains("shinobi") ? 5 : 7;
-      let frame = 0;
-      let nextTransform = "";
-
-      const apply = () => {
-        frame = 0;
-        element.style.transform = nextTransform;
-      };
-
-      element.addEventListener("pointermove", (event) => {
-        const box = element.getBoundingClientRect();
-        const x = (event.clientX - box.left) / box.width - 0.5;
-        const y = (event.clientY - box.top) / box.height - 0.5;
-        nextTransform =
-          "perspective(900px) rotateX(" +
-          (-y * strength).toFixed(2) +
-          "deg) rotateY(" +
-          (x * strength).toFixed(2) +
-          "deg)";
-        if (!frame) frame = window.requestAnimationFrame(apply);
-      });
-
-      element.addEventListener("pointerleave", () => {
-        element.style.transform = "";
-      });
-    });
-  }
-
   /* --- Character filters -------------------------------------------------- */
 
   const filters = [...document.querySelectorAll("[data-filter]")];
@@ -239,6 +206,72 @@
 
   wireSpoilerToggle(spoilerToggle);
 
+  /* --- Seamless galleries ----------------------------------------------- */
+
+  document.querySelectorAll("[data-gallery-track]").forEach((track) => {
+    const sequence = track.querySelector(".gallery-sequence");
+    const viewport = track.closest("[data-gallery-viewport]");
+    if (!sequence || !viewport) return;
+
+    if (!reduceMotion) {
+      const duplicate = sequence.cloneNode(true);
+      duplicate.setAttribute("aria-hidden", "true");
+      duplicate.dataset.galleryDuplicate = "true";
+      duplicate.querySelectorAll("button").forEach((button) => {
+        button.removeAttribute("data-zoom");
+        button.removeAttribute("data-zoom-group");
+        button.tabIndex = -1;
+      });
+      track.append(duplicate);
+      track.classList.add("is-looping");
+    }
+
+    let resumeTimer = 0;
+    const pause = () => {
+      track.classList.add("is-paused");
+      window.clearTimeout(resumeTimer);
+    };
+    const resume = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => track.classList.remove("is-paused"), 450);
+    };
+
+    viewport.addEventListener("pointerdown", pause, { passive: true });
+    viewport.addEventListener("pointerup", resume, { passive: true });
+    viewport.addEventListener("pointercancel", resume, { passive: true });
+    viewport.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const shots = [...sequence.querySelectorAll("[data-zoom]")];
+      const currentIndex = shots.indexOf(event.target.closest("[data-zoom]"));
+      if (currentIndex < 0) return;
+
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const nextIndex = (currentIndex + direction + shots.length) % shots.length;
+      shots[nextIndex].focus();
+      shots[nextIndex].scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const galleryObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const track = entry.target.querySelector("[data-gallery-track]");
+          if (track) track.classList.toggle("is-offscreen", !entry.isIntersecting);
+        });
+      },
+      { rootMargin: "80px 0px" },
+    );
+    document.querySelectorAll("[data-gallery-viewport]").forEach((viewport) => {
+      galleryObserver.observe(viewport);
+    });
+  }
+
   /* --- Modal and lightbox ------------------------------------------------- */
 
   const modal = document.querySelector("[data-modal]");
@@ -248,9 +281,40 @@
   const lightbox = document.querySelector("[data-lightbox]");
   const lightboxTitle = document.querySelector("[data-lightbox-title]");
   const lightboxImg = document.querySelector("[data-lightbox-img]");
+  const lightboxCount = document.querySelector("[data-lightbox-count]");
+  const lightboxPrev = document.querySelector("[data-lightbox-prev]");
+  const lightboxNext = document.querySelector("[data-lightbox-next]");
 
   let lastFocused = null;
   let scrollLock = 0;
+  let activeLightboxItems = [];
+  let activeLightboxIndex = 0;
+
+  const renderLightboxImage = () => {
+    const trigger = activeLightboxItems[activeLightboxIndex];
+    if (!trigger || !lightboxImg) return;
+
+    const image = trigger.querySelector("img");
+    lightboxImg.src = trigger.dataset.zoomSrc || "";
+    lightboxImg.alt = image ? image.alt : "";
+    if (lightboxTitle) lightboxTitle.textContent = trigger.dataset.zoomTitle || "Gambar";
+    if (lightboxCount) {
+      lightboxCount.textContent =
+        String(activeLightboxIndex + 1).padStart(2, "0") +
+        " / " +
+        String(activeLightboxItems.length).padStart(2, "0");
+    }
+    if (lightboxPrev) lightboxPrev.disabled = activeLightboxItems.length < 2;
+    if (lightboxNext) lightboxNext.disabled = activeLightboxItems.length < 2;
+  };
+
+  const moveLightbox = (direction) => {
+    if (activeLightboxItems.length < 2) return;
+    activeLightboxIndex =
+      (activeLightboxIndex + direction + activeLightboxItems.length) %
+      activeLightboxItems.length;
+    renderLightboxImage();
+  };
 
   const lockScroll = () => {
     scrollLock = window.scrollY;
@@ -274,7 +338,7 @@
     element.hidden = false;
     lockScroll();
     window.requestAnimationFrame(() => {
-      const target = focusTarget || element.querySelector("[data-close-modal], [data-close-lightbox]");
+      const target = focusTarget || element.querySelector(".overlay-close");
       if (target) target.focus();
     });
   };
@@ -283,6 +347,10 @@
     if (!element || element.hidden) return;
     element.hidden = true;
     unlockScroll();
+    if (element === lightbox) {
+      activeLightboxItems = [];
+      activeLightboxIndex = 0;
+    }
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
     lastFocused = null;
   };
@@ -350,16 +418,24 @@
     });
   });
 
-  /* Image lightbox on the timeline. */
+  /* Timeline and gallery lightbox. */
   document.querySelectorAll("[data-zoom]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = trigger.dataset.zoomSrc || "";
-      lightboxImg.alt = trigger.querySelector("img")?.alt || "";
-      if (lightboxTitle) lightboxTitle.textContent = trigger.dataset.zoomTitle || "Gambar";
+      const group = trigger.dataset.zoomGroup;
+      activeLightboxItems = group
+        ? [...document.querySelectorAll("[data-zoom]")].filter(
+            (item) => item.dataset.zoomGroup === group,
+          )
+        : [trigger];
+      activeLightboxIndex = Math.max(0, activeLightboxItems.indexOf(trigger));
+      renderLightboxImage();
       openOverlay(lightbox);
     });
   });
+
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => moveLightbox(-1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => moveLightbox(1));
 
   document.querySelectorAll("[data-close-modal]").forEach((button) => {
     button.addEventListener("click", () => closeOverlay(modal));
@@ -380,7 +456,17 @@
     }
 
     if (openModal) trapFocus(event, openModal);
-    else if (openLightbox) trapFocus(event, openLightbox);
+    else if (openLightbox) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveLightbox(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveLightbox(1);
+      } else {
+        trapFocus(event, openLightbox);
+      }
+    }
   });
 
   /* Enter and space on the card footer should behave like a click. */
