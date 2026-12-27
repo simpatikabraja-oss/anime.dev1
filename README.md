@@ -23,7 +23,7 @@
 
 ### Portal
 
-- **Anime universe selector** — Dua panel dunia (Demon Slayer dan Naruto) dengan kualitas visual yang seimbang, parallax ringan, dan navigasi kembali ke portal.
+- **Anime universe selector** — Carousel sinematik untuk Akaza dan Naruto, dengan pilihan aktif, tombol arah, swipe di perangkat sentuh, dan tautan ke masing-masing universe.
 - **Navigasi lintas dunia** — Setiap halaman universe punya tautan "Ganti dunia" kembali ke portal.
 
 ### Demon Slayer Universe (`demonslayer.html`)

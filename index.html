@@ -1,146 +1,147 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Dua dunia anime dalam satu portal: Demon Slayer dengan Akaza, Tanjiro, Shinobu dan Giyu, serta Naruto dengan Naruto dan Sasuke."
+      content="Choose between the Akaza and Naruto anime universes."
     />
-    <meta name="theme-color" content="#0a0d0a" />
-    <title>Braja Design — Anime Universe</title>
+    <meta name="theme-color" content="#08090c" />
+    <title>Choose Your Anime Universe — Braja Design</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="naruto/assets/konoha.css" />
     <link rel="stylesheet" href="portal.css" />
+    <script src="portal.js" defer></script>
   </head>
   <body class="konoha portal-page">
-    <a class="skip-link" href="#portal">Langsung ke pilihan dunia</a>
+    <a class="skip-link" href="#universe-carousel">Skip to universe selection</a>
 
-    <header class="masthead">
-      <p class="masthead-brand">
-        <span class="masthead-mark" aria-hidden="true"></span>
-        Braja Design
-      </p>
-      <p class="masthead-meta">Anime universe</p>
-    </header>
+    <main class="universe-picker">
+      <header class="picker-heading">
+        <h1>Choose Your <span class="heading-blue">Anime</span> <span class="heading-violet">Universe</span></h1>
+        <p>Explore different worlds, characters and stories.</p>
+      </header>
 
-    <main class="portal" id="portal">
-      <h1 class="sr-only">Pilih dunia anime</h1>
+      <section class="selection-section" aria-label="Anime universe selection">
+        <div class="carousel-shell">
+          <button
+            class="carousel-arrow"
+            type="button"
+            data-direction="-1"
+            aria-label="Previous universe"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m14.5 5-7 7 7 7" />
+            </svg>
+          </button>
 
-      <article class="world world-demon">
-        <div class="world-art" aria-hidden="true">
-          <span class="world-art-layer"></span>
-          <span class="world-art-grade"></span>
+          <div
+            class="carousel-track"
+            id="universe-carousel"
+            role="group"
+            aria-label="Available anime universes"
+            tabindex="0"
+          >
+            <button
+              class="universe-card"
+              type="button"
+              data-universe="akaza"
+              aria-pressed="true"
+            >
+              <span class="card-art">
+                <img
+                  src="backgroundpilih/img/background%20web%20akaza.jpeg"
+                  alt="Akaza surrounded by the blue markings of his Compass Needle"
+                  width="1920"
+                  height="1080"
+                  fetchpriority="high"
+                />
+                <span class="image-grade" aria-hidden="true"></span>
+                <svg class="compass-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="19.5" />
+                  <circle cx="24" cy="24" r="3" />
+                  <path d="M24 7v11m0 12v11M7 24h11m12 0h11M24 18l5 11-5-5-5 5 5-11Z" />
+                </svg>
+              </span>
+              <span class="card-copy">
+                <span class="card-title">Akaza Universe</span>
+                <span class="card-description">
+                  Enter the world of Akaza and discover the power, battles and stories of Demon Slayer.
+                </span>
+                <span class="selection-state">
+                  <span class="selection-indicator" aria-hidden="true"></span>
+                  <span data-selection-label>Selected</span>
+                </span>
+              </span>
+            </button>
+
+            <button
+              class="universe-card"
+              type="button"
+              data-universe="naruto"
+              aria-pressed="false"
+            >
+              <span class="card-art">
+                <img
+                  src="backgroundpilih/img/naruto%20dan%20kakasih%20bacground.jpeg"
+                  alt="Naruto and Sasuke facing forward with the Hidden Leaf Village behind them"
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                />
+                <span class="image-grade" aria-hidden="true"></span>
+              </span>
+              <span class="card-copy">
+                <span class="card-title">Naruto Universe</span>
+                <span class="card-description">
+                  Discover the journey of Naruto and Sasuke, from childhood rivalry to an unforgettable bond.
+                </span>
+                <span class="selection-state">
+                  <span class="selection-indicator" aria-hidden="true"></span>
+                  <span data-selection-label>Select universe</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <button
+            class="carousel-arrow"
+            type="button"
+            data-direction="1"
+            aria-label="Next universe"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m9.5 5 7 7-7 7" />
+            </svg>
+          </button>
         </div>
 
-        <div class="world-copy">
-          <p class="eyebrow">Demon Slayer</p>
-          <h2 class="world-title">Demon Slayer</h2>
-          <p class="world-line">
-            Akaza, Tanjiro, Shinobu dan Giyu. Duel, dossier, dan satu akhir yang
-            dibiarkan terbuka.
-          </p>
-          <ul class="world-facts">
-            <li><span>Empat karakter</span><span>04</span></li>
-            <li><span>Scene 3D</span><span>03</span></li>
-            <li><span>Aksen</span><span>Merah</span></li>
-          </ul>
-          <p class="world-cta">
-            <span class="btn btn-primary">
-              Jelajahi dunia
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </p>
-        </div>
+        <p class="carousel-position" aria-live="polite">
+          <span data-current-position>01</span>
+          <span aria-hidden="true">/</span>
+          <span>02</span>
+        </p>
 
-        <a class="world-link" href="demonslayer.html">
-          <span class="sr-only">Masuk ke dunia Demon Slayer</span>
+        <a class="explore-button" data-explore-link href="demonslayer.html">
+          Explore Universe
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
         </a>
-      </article>
+      </section>
 
-      <span class="seam" aria-hidden="true"><i></i></span>
-
-      <article class="world world-naruto">
-        <div class="world-art" aria-hidden="true">
-          <span class="world-art-ridge"></span>
-          <span class="world-art-forest"></span>
-          <span class="world-art-fog"></span>
-          <span class="world-art-grade"></span>
-        </div>
-
-        <div class="world-copy">
-          <p class="eyebrow">Naruto</p>
-          <h2 class="world-title">Naruto</h2>
-          <p class="world-line">
-            Naruto dan Sasuke, dari Akademi sampai Lembah Akhir. Tujuh fase,
-            delapan karakter, satu ikatan.
-          </p>
-          <ul class="world-facts">
-            <li><span>Delapan karakter</span><span>08</span></li>
-            <li><span>Fase cerita</span><span>07</span></li>
-            <li><span>Aksen</span><span>Oranye</span></li>
-          </ul>
-          <p class="world-cta">
-            <span class="btn btn-primary">
-              Jelajahi dunia
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </p>
-        </div>
-
-        <a class="world-link" href="naruto/index.html">
-          <span class="sr-only">Masuk ke dunia Naruto</span>
-        </a>
-      </article>
+      <footer class="portal-foot">
+        <p>Unofficial fan-made project</p>
+        <a href="pilih.html">Browse character pages</a>
+      </footer>
+      <p class="sr-only" data-selection-announcement aria-live="polite"></p>
     </main>
-
-    <footer class="portal-foot">
-      <p>Proyek fan-made. Karya asli milik pemegang haknya masing-masing.</p>
-      <nav class="portal-foot-nav" aria-label="Navigasi lain">
-        <a href="pilih.html">Daftar lengkap karakter</a>
-      </nav>
-    </footer>
-
-    <script>
-      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (finePointer && !reduceMotion) {
-        document.querySelectorAll(".world").forEach(function (world) {
-          const art = world.querySelector(".world-art");
-          if (!art) return;
-
-          world.addEventListener("pointermove", function (event) {
-            const box = world.getBoundingClientRect();
-            const x = (event.clientX - box.left) / box.width - 0.5;
-            const y = (event.clientY - box.top) / box.height - 0.5;
-            art.style.transform =
-              "translate3d(" + (x * -12).toFixed(2) + "px, " + (y * -8).toFixed(2) + "px, 0)";
-          });
-
-          world.addEventListener("pointerleave", function () {
-            art.style.transform = "";
-          });
-        });
-      }
-
-      document.querySelectorAll(".world").forEach(function (world) {
-        world.addEventListener("focusin", function () {
-          world.classList.add("is-focus");
-        });
-        world.addEventListener("focusout", function () {
-          world.classList.remove("is-focus");
-        });
-      });
-    </script>
   </body>
 </html>
