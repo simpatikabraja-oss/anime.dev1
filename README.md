@@ -37,6 +37,7 @@
 ### Naruto Universe (`naruto/index.html`)
 
 - **Hero Naruto & Sasuke** — Dua karakter di kiri dan kanan, aura chakra dan Chidori.
+- **Tiga moving gallery** — Gallery Naruto, Sasuke, dan hubungan keduanya dengan loop halus, kontrol sentuh, pause hover, dan lightbox bernavigasi.
 - **Timeline cerita** — Tujuh fase dari Akademi sampai perdamaian, dengan scroll reveal dan lightbox gambar.
 - **Character gallery** — Delapan karakter, kartu dengan 3D tilt, modal detail, statistik, dan spoiler toggle Itachi.
 - **Filter karakter** — Konoha, Akatsuki, dan Sunagakure.

@@ -642,7 +642,8 @@
 }
 
 .gallery-viewport:hover .gallery-track,
-.gallery-track.is-paused {
+.gallery-track.is-paused,
+.gallery-track.is-offscreen {
   animation-play-state: paused;
 }
 
